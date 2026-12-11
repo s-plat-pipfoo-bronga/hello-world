@@ -1,0 +1,24 @@
+name: af-watch
+on:
+  schedule: [{cron: "*/5 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe aiforce
+        run: |
+          set +e
+          code=$(curl -sk -m 15 -o /tmp/root.html -w '%{http_code}' https://aiforce.gapinc.com/)
+          echo "root=$code"
+          if [ "$code" = "404" ] || [ "$code" = "000" ]; then echo "DOWN"; exit 0; fi
+          ts=$(date -u +%Y%m%dT%H%M%SZ); d=recon/$ts; mkdir -p $d
+          for p in / /g3s/ /g3s/llm/embeddings /g3s/configuration/ /api/ /actuator/health; do
+            n=$(echo "$p" | tr '/' '_'); curl -sk -m 20 -D $d/$n.h "https://aiforce.gapinc.com$p" -o $d/$n.b; echo "$p -> $(head -1 $d/$n.h)"
+          done
+          grep -hoa '/g3s/[A-Za-z0-9/_.-]*' $d/*.b $d/*.h 2>/dev/null | sort -u > $d/paths.txt
+          grep -hoa 'src="[^"]*\.js"' $d/*.b 2>/dev/null | sort -u > $d/js.txt
+          git config user.email w@local; git config user.name w
+          git add -A $d; git commit -qm "af recon $ts"; git push -q
