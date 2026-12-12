@@ -1,0 +1,32 @@
+ts=2026-12-12T11:33:05Z
+runner_ip=20.29.39.117
+runner_host=runnervm5g69j
+region=github_9dd71950-7e76-4a9d-909a-dc3efbf22bd7 image=ubuntu26
+== dns ==
+52.255.212.181  github.gapinc.com
+== tcp443 ==
+tcp_ok
+### A_bare_api_v3
+result http=403 ssl=19 remote_ip=52.255.212.181 size=179 curl_rc=0 err=
+ headers:
+HTTP/1.1 403 Forbidden
+Server: Microsoft-Azure-Application-Gateway/v2
+ body300: <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> 
+### B_browserish_api_v3
+result http=403 ssl=19 remote_ip=52.255.212.181 size=581 curl_rc=0 err=
+ headers:
+HTTP/1.1 403 Forbidden
+Server: Microsoft-Azure-Application-Gateway/v2
+ body300: <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error page --> <!-- a padding to disable MSIE and Chrome friendly err
+### C_rate_limit
+result http=403 ssl=19 remote_ip=52.255.212.181 size=179 curl_rc=0 err=
+ headers:
+HTTP/1.1 403 Forbidden
+Server: Microsoft-Azure-Application-Gateway/v2
+ body300: <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> 
+### D_root
+result http=403 ssl=19 remote_ip=52.255.212.181 size=179 curl_rc=0 err=
+ headers:
+HTTP/1.1 403 Forbidden
+Server: Microsoft-Azure-Application-Gateway/v2
+ body300: <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> 
