@@ -1,38 +1,47 @@
 {
-  "guard": "m389 sentinel v2 (change-triggered)",
-  "last_actions": [],
-  "last_trigger": null,
-  "targets": {
-    "aiforce": {
-      "code": 404,
-      "err": null,
-      "len": 581,
-      "server": "Microsoft-Azure-Application-Gateway/v2",
-      "since": "2026-12-12T01:21:57.925297Z",
-      "state": "down",
-      "title": "404 Not Found"
-    },
-    "gloss": {
-      "code": 502,
-      "err": null,
-      "len": 585,
-      "server": "Microsoft-Azure-Application-Gateway/v2",
-      "since": "2026-12-12T01:21:57.925297Z",
-      "state": "down",
-      "title": "502 Bad Gateway"
-    },
-    "myinsights": {
-      "code": 200,
-      "err": null,
-      "len": 3048,
-      "server": "istio-envoy",
-      "since": "2026-12-12T01:21:57.925297Z",
-      "state": "up",
-      "title": "MyInsights 360"
-    }
+ "guard": "m389 sentinel v2 (change-triggered)",
+ "last_actions": [],
+ "last_trigger": null,
+ "targets": {
+  "aiforce": {
+   "code": 404,
+   "err": null,
+   "len": 581,
+   "server": "Microsoft-Azure-Application-Gateway/v2",
+   "since": "2026-12-12T01:21:57.925297Z",
+   "state": "down",
+   "title": "404 Not Found"
   },
-  "vantage": {
-    "baseline_myinsights": "up",
-    "conclusive": true
+  "gloss": {
+   "code": 502,
+   "err": null,
+   "len": 585,
+   "server": "Microsoft-Azure-Application-Gateway/v2",
+   "since": "2026-12-12T01:21:57.925297Z",
+   "state": "down",
+   "title": "502 Bad Gateway"
+  },
+  "myinsights": {
+   "code": 200,
+   "err": null,
+   "len": 3048,
+   "server": "istio-envoy",
+   "since": "2026-12-12T01:21:57.925297Z",
+   "state": "up",
+   "title": "MyInsights 360"
+  },
+  "plmprod": {
+   "code": 404,
+   "err": null,
+   "len": 581,
+   "server": "Microsoft-Azure-Application-Gateway/v2",
+   "since": "2026-12-12T13:22:50.261727Z",
+   "state": "down",
+   "title": "404 Not Found"
   }
+ },
+ "vantage": {
+  "baseline_myinsights": "up",
+  "conclusive": true
+ }
 }
