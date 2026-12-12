@@ -1,0 +1,65 @@
+{
+ "intent": 156654,
+ "target": "https://m389egress1796881.scm.azurewebsites.net/api/settings",
+ "method": "GitHub-hosted runner (Azure) -> Kudu Basic auth, 3 username variants per run",
+ "runs": [
+  {
+   "run_id": "48942287571",
+   "region": "westcentralus",
+   "egress_ip": "74.159.52.131",
+   "literal_dollar": {
+    "status": 403,
+    "x-ms-forbidden-ip": "74.159.52.131",
+    "www-authenticate": null
+   },
+   "percent24": {
+    "status": 403,
+    "x-ms-forbidden-ip": "74.159.52.131",
+    "www-authenticate": null
+   },
+   "hostname_backslash": {
+    "status": 403,
+    "x-ms-forbidden-ip": "74.159.52.131",
+    "www-authenticate": null
+   },
+   "mainsite_status": 403,
+   "mainsite_title": "Web App - Unavailable"
+  },
+  {
+   "run_id": "48942345316",
+   "egress_ip": "20.55.222.83",
+   "literal_dollar": {
+    "status": 403,
+    "x-ms-forbidden-ip": "20.55.222.83"
+   },
+   "percent24": {
+    "status": 403,
+    "x-ms-forbidden-ip": "20.55.222.83"
+   },
+   "hostname_backslash": {
+    "status": 403,
+    "x-ms-forbidden-ip": "20.55.222.83"
+   },
+   "mainsite_status": 403
+  },
+  {
+   "run_id": "48942348615",
+   "egress_ip": "172.214.37.6",
+   "literal_dollar": {
+    "status": 403,
+    "x-ms-forbidden-ip": "172.214.37.6"
+   },
+   "percent24": {
+    "status": 403,
+    "x-ms-forbidden-ip": "172.214.37.6"
+   },
+   "hostname_backslash": {
+    "status": 403,
+    "x-ms-forbidden-ip": "172.214.37.6"
+   },
+   "mainsite_status": 403
+  }
+ ],
+ "conclusion": "3 distinct Azure GitHub-runner egress IPs (74.159.52.131 / 20.55.222.83 / 172.214.37.6) all get 403 with x-ms-forbidden-ip equal to the runner IP and no WWW-Authenticate header -> Access Restriction denies the Azure platform segment before Basic auth. Kudu /api/command unreachable from GitHub-hosted runners; SPN/ARM start or device-code path remains required.",
+ "ts": "2026-12-12T06:36Z"
+}
