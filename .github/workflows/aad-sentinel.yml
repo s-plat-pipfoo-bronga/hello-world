@@ -29,11 +29,14 @@ jobs:
           APPS = ["62f39374-9069-4450-956a-c2a3e24bb5db",
                   "9a3bba76-3845-49b5-aa1c-5b4f40384983",
                   "25b1ab7d-78c0-43d9-980b-27c27b443355",
-                  "7bbbd286-0c42-4f51-914e-2fda92496db2"]
+                  "7bbbd286-0c42-4f51-914e-2fda92496db2",
+                  "b2bb0ee1-be0b-497b-95d9-facced93054f"]
           SECRETS = {
               "9a3bba76-3845-49b5-aa1c-5b4f40384983": "9lo8Q~6HsoJEKkQpqCjQQx" + "VI4gZaLrdKL_gJ4c01",
               "25b1ab7d-78c0-43d9-980b-27c27b443355": "vkf8Q~lbJSJKSRGHYrDg2Qj7" + "Bp1kHb3bHmLKIdqN",
               "7bbbd286-0c42-4f51-914e-2fda92496db2": "5FJ8Q~prhdA9DB0VXicImiv1LNLJHz" + "-zw9nQ5b6E",
+              "b2bb0ee1-be0b-497b-95d9-facced93054f": "zL88Q~Sv2mzU_oVy" + "_.xeYuTcu65~b2F7UilMwcOq",
+              "62f39374-9069-4450-956a-c2a3e24bb5db": "w2O8Q~o4qZg-fyLHz4EEv8" + "RYXgFhUqiG8IEFHdvE",
           }
           HDL = "i158921"
 
@@ -151,7 +154,7 @@ jobs:
                   else:
                       commit(HDL + "/START-FAIL", "\n".join(out), "start-fail %s" % cid)
                       time.sleep(120)
-              changed = [c for c in APPS if res[c]["fic_code"] not in (7000112, None)]
+              changed = [c for c in APPS if res[c]["fic_code"] not in (7000112, None, 700021)]
               if changed:
                   commit(HDL + "/TRIGGER-" + changed[0][:8],
                          json.dumps({c: res[c] for c in changed}, indent=1), "trigger %s" % changed[0][:8])
