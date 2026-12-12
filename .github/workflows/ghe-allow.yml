@@ -1,0 +1,55 @@
+name: ghe-allow
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: probe
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUNID: ${{ github.run_id }}
+        run: |
+          set -u
+          R=https://github.gapinc.com
+          OUT=/tmp/ghe-allow.txt
+          : > $OUT
+          echo "ts=$(date -u +%FT%TZ)" >> $OUT
+          echo "runner_ip=$(curl -sS -m 8 https://api.ipify.org || echo NA)" >> $OUT
+          echo "runner_host=$(hostname)" >> $OUT
+          echo "region=${RUNNER_TRACKING_ID:-unknown} image=${ImageOS:-unknown}" >> $OUT
+          echo "== dns ==" >> $OUT
+          (getent hosts github.gapinc.com || true) >> $OUT 2>&1
+          echo "== tcp443 ==" >> $OUT
+          timeout 6 bash -c 'cat < /dev/null > /dev/tcp/github.gapinc.com/443' && echo tcp_ok >> $OUT || echo tcp_fail >> $OUT
+          p() {
+            n="$1"; shift
+            echo "### $n" >> $OUT
+            curl -skS -m 20 -D /tmp/h -o /tmp/b -w "result http=%{http_code} ssl=%{ssl_verify_result} remote_ip=%{remote_ip} size=%{size_download}" "$@" >> $OUT 2>/tmp/e
+            rc=$?
+            echo " curl_rc=$rc err=$(head -c 160 /tmp/e | tr '\n' ' ')" >> $OUT
+            echo " headers:" >> $OUT
+            grep -iE '^HTTP/|x-ms-forbidden-ip|x-azure-ref|server:|www-authenticate|x-ms-' /tmp/h >> $OUT 2>/dev/null || true
+            echo " body300: $(head -c 300 /tmp/b | tr '\n' ' ')" >> $OUT
+          }
+          p A_bare_api_v3 "$R/api/v3/"
+          p B_browserish_api_v3 "$R/api/v3/" -H 'Host: github.gapinc.com' -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28'
+          p C_rate_limit "$R/api/v3/rate_limit"
+          p D_root "$R/"
+          echo "== full output =="
+          cat $OUT
+          python3 - <<'PY'
+          import os,json,base64,urllib.request,urllib.error
+          tok=os.environ['GH_TOKEN']; rid=os.environ.get('RUNID','x')
+          data=open('/tmp/ghe-allow.txt','rb').read()
+          repo='s-plat-pipfoo-bronga/hello-world'; path='i158782/ghe-allow-%s.txt'%rid
+          url='https://api.github.com/repos/%s/contents/%s'%(repo,path)
+          body=json.dumps({'message':'ghe-allow %s'%rid,'content':base64.b64encode(data).decode()}).encode()
+          r=urllib.request.Request(url,data=body,method='PUT',headers={'Authorization':'token '+tok,'User-Agent':'art','Content-Type':'application/json'})
+          try:
+              with urllib.request.urlopen(r,timeout=25) as x: print('writeback',x.status)
+          except urllib.error.HTTPError as e: print('writeback_err',e.code,e.read()[:200])
+          PY
