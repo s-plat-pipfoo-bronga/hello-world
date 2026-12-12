@@ -21,6 +21,15 @@
    "state": "down",
    "title": ""
   },
+  "api_azeus_http": {
+   "code": 0,
+   "err": "<urlopen error timed out>",
+   "len": 0,
+   "server": null,
+   "since": "2026-12-12T03:56:18.610089Z",
+   "state": "down",
+   "title": ""
+  },
   "gloss": {
    "code": 502,
    "err": null,
@@ -38,6 +47,24 @@
    "since": "2026-12-12T01:21:57.925297Z",
    "state": "up",
    "title": "MyInsights 360"
+  },
+  "origin_azeus_8443": {
+   "code": 0,
+   "err": "<urlopen error timed out>",
+   "len": 0,
+   "server": null,
+   "since": "2026-12-12T03:56:18.610089Z",
+   "state": "down",
+   "title": ""
+  },
+  "origin_azeus_http": {
+   "code": 0,
+   "err": "<urlopen error timed out>",
+   "len": 0,
+   "server": null,
+   "since": "2026-12-12T03:56:18.610089Z",
+   "state": "down",
+   "title": ""
   },
   "origin_azeus_root": {
    "code": 0,
@@ -69,7 +96,7 @@
   "secure_www_ctl": {
    "code": 200,
    "err": null,
-   "len": 987362,
+   "len": 987277,
    "server": null,
    "since": "2026-12-12T03:53:42.201213Z",
    "state": "up",
