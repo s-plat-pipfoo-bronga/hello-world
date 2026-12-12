@@ -29,14 +29,6 @@ TARGETS = {
     'aiforce':   {'url': 'https://aiforce.gapinc.com/', 'action': 'aiforce'},
     'gloss':     {'url': 'https://gloss.gapinc.com/', 'action': 'gloss'},
     'myinsights': {'url': 'https://myinsights360.gapinc.com/', 'action': None},
-    'origin_azeus_www': {'url': 'https://origin-azeus-www.live.prod.gap.com/checkout', 'action': None},
-    'origin_azeus_root': {'url': 'https://origin-azeus-www.live.prod.gap.com/', 'action': None},
-    'origin_www_ip': {'url': 'http://198.153.202.161/', 'action': None},
-    'api_azeus': {'url': 'https://api.azeus.gap.com/', 'action': None},
-    'secure_www_ctl': {'url': 'https://secure-www.gap.com/checkout', 'action': None},
-    'origin_azeus_http': {'url': 'http://origin-azeus-www.live.prod.gap.com/checkout', 'action': None},
-    'api_azeus_http': {'url': 'http://api.azeus.gap.com/', 'action': None},
-    'origin_azeus_8443': {'url': 'https://origin-azeus-www.live.prod.gap.com:8443/', 'action': None},
 }
 
 def http(url, method='GET', body=None, headers=None, timeout=25):
