@@ -4,13 +4,13 @@
  "last_trigger": null,
  "targets": {
   "aiforce": {
-   "code": 0,
-   "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'aiforce.gapinc.com'. (_ssl.c:1081)>",
-   "len": 0,
-   "server": null,
-   "since": "2026-12-12T13:25:57.726534Z",
+   "code": 404,
+   "err": null,
+   "len": 581,
+   "server": "Microsoft-Azure-Application-Gateway/v2",
+   "since": "2026-12-12T13:27:15.807452Z",
    "state": "down",
-   "title": ""
+   "title": "404 Not Found"
   },
   "gloss": {
    "code": 502,
@@ -31,13 +31,13 @@
    "title": "MyInsights 360"
   },
   "plmprod": {
-   "code": 0,
-   "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'plmprod.gapinc.com'. (_ssl.c:1081)>",
-   "len": 0,
-   "server": null,
-   "since": "2026-12-12T13:25:57.726534Z",
+   "code": 404,
+   "err": null,
+   "len": 581,
+   "server": "Microsoft-Azure-Application-Gateway/v2",
+   "since": "2026-12-12T13:27:15.807452Z",
    "state": "down",
-   "title": ""
+   "title": "404 Not Found"
   }
  },
  "vantage": {
