@@ -2,3 +2,4 @@ start rid=48969294080 2026-12-12T11:34:11Z
 idtok_endpoint=True token_present=True
 idtoken status=200 err=ok
 62f39374-90b6-4e0b-8e0b-000000000000 token status=400 body={"error":"unauthorized_client","error_description":"AADSTS700016: Application with identifier '62f39374-90b6-4e0b-8e0b-000000000000' was not found in the directory '348a1296-55b6-466e-a7af-4ad1a1b79713'. This can happen if the application has not been installed by the administrator of the tenant or 
+9a3bba76-0000-0000-0000-000000000000 token status=400 body={"error":"unauthorized_client","error_description":"AADSTS700016: Application with identifier '9a3bba76-0000-0000-0000-000000000000' was not found in the directory '348a1296-55b6-466e-a7af-4ad1a1b79713'. This can happen if the application has not been installed by the administrator of the tenant or 
