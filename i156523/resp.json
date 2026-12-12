@@ -1,16 +1,16 @@
 {
- "ts": "2026-12-12T06:04:03Z",
+ "ts": "2026-12-12T06:04:29Z",
  "egress_ip": "172.172.159.129",
  "creds": {
   "7bbbd286": {
    "status": 400,
-   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 461973e1-63e1-474c-b9a8-a00b10795f00 Correlation ID: 7eaf1ea7-b070-409a-931e-8dfec2e0b027 Timestamp: 2026-12-12 06:04:02Z\",\"error_codes\":[70001",
-   "tries": 15
+   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 67c48f1e-b240-4fcc-b6a4-46e6f7d91d00 Correlation ID: cb989f57-e107-4b5a-a259-2b0aad54bf35 Timestamp: 2026-12-12 06:04:29Z\",\"error_codes\":[70001",
+   "tries": 16
   },
   "25b1ab7d": {
    "status": 400,
-   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: be4deb41-82c1-4778-b77d-801937df1b00 Correlation ID: b4c58d3c-3af6-49ec-84bf-889d16d715b7 Timestamp: 2026-12-12 06:04:02Z\"",
-   "tries": 15
+   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 9d67da8f-1994-470c-a226-1923ab0b3200 Correlation ID: 27f03168-1cb6-41d0-8a49-a7d65d37d996 Timestamp: 2026-12-12 06:04:29Z\"",
+   "tries": 16
   }
  }
 }
