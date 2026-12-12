@@ -1,0 +1,23 @@
+{
+ "run_id": "48945080704",
+ "polls": 1026,
+ "elapsed_min": 346,
+ "last": {
+  "25b1ab7d": {
+   "n": 1025,
+   "t": 20696,
+   "cred": "25b1ab7d",
+   "status": 400,
+   "desc": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: ac985440-fd2d-4b04-a2f"
+  },
+  "7bbbd286": {
+   "n": 1026,
+   "t": 20716,
+   "cred": "7bbbd286",
+   "status": 400,
+   "desc": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 71798dfa-6a79-402b-8b3b-ee9c60c00900 Correl"
+  }
+ },
+ "done": [],
+ "hits": {}
+}
