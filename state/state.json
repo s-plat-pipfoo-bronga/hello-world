@@ -8,7 +8,7 @@
     "/g3s/health": 404,
     "/g3s/openapi.json": 404
    },
-   "fired_at": "2026-12-12T01:25:09.907509Z",
+   "fired_at": "2026-12-12T01:30:01.307669Z",
    "note": "no save variant accepted (WAF/schema)",
    "prev_state": "down",
    "saved": [],
@@ -18,7 +18,7 @@
   {
    "authorization_headers": [],
    "encoding": null,
-   "fired_at": "2026-12-12T01:25:09.907509Z",
+   "fired_at": "2026-12-12T01:30:01.307669Z",
    "note": "no _manage content (still down/blocked)",
    "prev_state": "down",
    "probes": {
