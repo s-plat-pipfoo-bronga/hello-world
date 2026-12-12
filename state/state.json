@@ -8,18 +8,18 @@
     "/g3s/health": 404,
     "/g3s/openapi.json": 404
    },
-   "fired_at": "2026-12-12T01:21:57.925297Z",
+   "fired_at": "2026-12-12T01:22:57.998560Z",
    "note": "no save variant accepted (WAF/schema)",
-   "prev_state": null,
+   "prev_state": "down",
    "saved": [],
    "success": false,
    "target": "aiforce"
   },
   {
    "authorization_headers": [],
-   "fired_at": "2026-12-12T01:21:57.925297Z",
+   "fired_at": "2026-12-12T01:22:57.998560Z",
    "note": "no _manage content (still down/blocked)",
-   "prev_state": null,
+   "prev_state": "down",
    "probes": {
     "beans": {
      "code": 403,
@@ -84,5 +84,9 @@
    "state": "up",
    "title": "MyInsights 360"
   }
+ },
+ "vantage": {
+  "baseline_myinsights": "up",
+  "conclusive": true
  }
 }

@@ -1,0 +1,11 @@
+{
+ "url": "manage_env",
+ "code": 403,
+ "len": 0,
+ "sha256": "e3b0c44298fc1c149afbf4c8996fb924",
+ "content_type": "",
+ "server": "Microsoft-Azure-Application-Gateway/v2",
+ "location": null,
+ "ms": 149,
+ "err": null
+}
