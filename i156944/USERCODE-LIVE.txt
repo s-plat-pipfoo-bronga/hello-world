@@ -1,5 +1,5 @@
-ES27PL2WU
+EQ47Q24FP
 https://login.microsoft.com/device
-2026-12-12T10:29:47Z
-To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code ES27PL2WU to authenticate.
-run=48945926392 round=13
+2026-12-12T10:44:43Z
+To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code EQ47Q24FP to authenticate.
+run=48945926392 round=14
