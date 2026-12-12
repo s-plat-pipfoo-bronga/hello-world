@@ -1,288 +1,288 @@
 {
- "run_id": "48943371865",
+ "run_id": "48943822368",
  "event": "workflow_dispatch",
- "ts": "2026-12-12T06:46:45Z",
- "egress_ip": "52.176.66.249",
+ "ts": "2026-12-12T06:51:46Z",
+ "egress_ip": "132.196.54.228",
  "poll": [
   {
    "a": 1,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 17741fcb-e1de-40ef-9d68-17656b257600 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: addc6c4e-9739-40b4-9778-da4574a03a00 Correlat"
   },
   {
    "a": 1,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 29cf44e3-a75c-40a0-84b7-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: d5b71641-b4ac-4767-9a52-"
   },
   {
    "a": 2,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: fc409910-d637-4e61-88e6-3b316a296200 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 08eb282e-936a-4435-a918-67da465e1e00 Correlat"
   },
   {
    "a": 2,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 8b7722a5-1e9c-4893-9e43-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 195ddcb3-952f-404a-8608-"
   },
   {
    "a": 3,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 3ef05f83-6a38-4152-824a-956c45141000 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 7d95b800-fe72-4bf2-b8d2-61a039011c00 Correlat"
   },
   {
    "a": 3,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 7a59d023-fe28-4882-b1a1-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: f004abd0-989d-4a2d-a1d1-"
   },
   {
    "a": 4,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 446c8b3a-97ec-4aa8-b917-0ce6b9756d00 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: ee80cbdf-7fa6-413a-82cb-e9a7c4211800 Correlat"
   },
   {
    "a": 4,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 97889aba-997d-460d-b34b-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: e8f02ad9-e0ce-4bf6-a0ec-"
   },
   {
    "a": 5,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: c68e479f-04ea-4194-907f-bd494d952100 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: a6f491ac-4e10-43fa-801f-0d7856c61a00 Correlat"
   },
   {
    "a": 5,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: c99ac8ca-3e23-4bd2-8ddc-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 18fe8c27-2036-49ee-b3f2-"
   },
   {
    "a": 6,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: b00c84a8-1b10-41e9-981d-3fa1aa18d302 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 66e55617-3189-4199-9280-85faf4831f00 Correlat"
   },
   {
    "a": 6,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 37c204b5-c7cb-4a42-b18b-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: ae56f785-d696-48bf-abd4-"
   },
   {
    "a": 7,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 3e6b978a-178a-4756-8385-78e23b2ab102 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 02418ac3-5de4-4ea9-a13a-1c78c6071600 Correlat"
   },
   {
    "a": 7,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: e3b4db2d-6e51-4086-ab43-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 3be74afe-1efa-4eca-94ed-"
   },
   {
    "a": 8,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: add34e8b-beba-480e-a44e-1c6ea9782800 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 01fd82bf-9d9e-4891-a6fb-26a054286600 Correlat"
   },
   {
    "a": 8,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 3653c851-0631-48a2-9f56-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 7d85c6bf-eee4-44c3-a674-"
   },
   {
    "a": 9,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: c1539669-f2a1-475f-afb7-c31119977a00 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 9b911f3b-7fab-4282-a7bb-2755e0d91b00 Correlat"
   },
   {
    "a": 9,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: f576c55d-a18d-47e4-b141-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 82caa959-d667-492d-bf97-"
   },
   {
    "a": 10,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 62219fc6-5b89-4214-a7fb-fbf028bc3200 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 8b7722a5-1e9c-4893-9e43-584fe5a31d00 Correlat"
   },
   {
    "a": 10,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 3174eb5c-b3d3-4440-b3c7-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 78127c5c-d509-480a-b01b-"
   },
   {
    "a": 11,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 37762a5c-4a99-4679-96a1-7da0e761d302 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: ed6ef5b8-f186-405a-92eb-cf4b2f6e7800 Correlat"
   },
   {
    "a": 11,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 5a4c877c-c138-4e4c-8b27-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 9f8b2923-8970-4c33-9c8c-"
   },
   {
    "a": 12,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 17471db8-f8d2-41ee-b297-bddcaf923a00 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 887d1d0a-34af-4e43-ae7e-97714e3b3200 Correlat"
   },
   {
    "a": 12,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 38a29a62-5627-4887-a582-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: ac15126e-eaf7-401d-a12d-"
   },
   {
    "a": 13,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 69d7ec9c-474e-4403-b8f8-a66792ea1f00 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: a36fc5b3-2337-41c8-b6a5-6c817ade8b00 Correlat"
   },
   {
    "a": 13,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 355db128-ff7b-43a4-9d07-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 07053bad-e8c6-430a-9111-"
   },
   {
    "a": 14,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 1481343f-3e88-4b5e-8135-62274da51d00 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 0a232bde-4544-4fe9-846d-b7b430580b00 Correlat"
   },
   {
    "a": 14,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 7581d258-26fe-4253-ab96-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 6a8778a5-4b33-46f1-98aa-"
   },
   {
    "a": 15,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 58b8cf9d-dd5a-4dbc-a9d7-a6427ae20f00 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 80e26e65-a847-4f6f-91d9-73bb44d06400 Correlat"
   },
   {
    "a": 15,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 23b4648e-3aad-4162-840f-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: b21a1d93-b335-4cc1-ae02-"
   },
   {
    "a": 16,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 4663704a-7f11-46f9-9933-95ebb338a602 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 48e74cb0-faaf-408a-a3f2-987988295f00 Correlat"
   },
   {
    "a": 16,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 4e7ce327-1777-43d1-a395-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 0f3b7b1b-6699-4c3a-a6e2-"
   },
   {
    "a": 17,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 85893531-8762-43cf-832c-482029f10a00 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 14c6e132-4147-454d-87ca-e1ecc4200200 Correlat"
   },
   {
    "a": 17,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 8301621a-4a87-484f-a78e-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: c0937961-244d-40b2-ab4d-"
   },
   {
    "a": 18,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 61eb0040-53cc-4727-a820-ff95f3371e00 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 2f67f269-ef56-4fff-af60-c8b5b9936e00 Correlat"
   },
   {
    "a": 18,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 81974a04-259f-4d30-b85e-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 9c662e0a-36f1-4968-80f0-"
   },
   {
    "a": 19,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 9ae762bf-41ef-4170-a024-6387793f1900 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 763233dd-7008-4176-847a-181b35971a00 Correlat"
   },
   {
    "a": 19,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 5a74cd2d-2b07-4d43-937a-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 5fce3c45-e845-46e1-bd07-"
   },
   {
    "a": 20,
    "cred": "7bbbd286",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 9dbe723e-e0b0-4c81-a46e-8ebbc3dd0a00 Correlat"
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 4688995f-92c9-4875-99e1-81e563a53e00 Correlat"
   },
   {
    "a": 20,
    "cred": "25b1ab7d",
    "status": 400,
    "error": "unauthorized_client",
-   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 5c368574-429f-4a71-b038-"
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 468d8464-6aa0-477a-8c69-"
   }
  ],
  "tokens": {},
