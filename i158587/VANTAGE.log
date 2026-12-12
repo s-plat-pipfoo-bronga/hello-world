@@ -143,3 +143,9 @@ dpcbom-sso 2026-12-12T14:20:25Z ip=52.255.212.181 status=404 len=581 sha=a89120d
 gloss-root 2026-12-12T14:20:25Z ip=52.255.212.181 status=502 len=585 sha=9ea0d5558419 err=
 plmprod-root 2026-12-12T14:20:25Z ip=52.255.212.181 status=404 len=581 sha=a89120d22f00 err=
 plmstagefastdownload 2026-12-12T14:20:26Z ip=52.151.235.132 status=200 len=1755 sha=a3dde31717e5 err=
+m389egress-root 2026-12-12T14:28:32Z ip=20.119.16.56 status=403 len=1148 sha=4f9203db638e err=
+m389egress-cmdid 2026-12-12T14:28:32Z ip=20.119.16.56 status=403 len=1148 sha=4f9203db638e err=
+dpcbom-sso 2026-12-12T14:28:32Z ip=52.255.212.181 status=404 len=581 sha=a89120d22f00 err=
+gloss-root 2026-12-12T14:28:33Z ip=52.255.212.181 status=502 len=585 sha=9ea0d5558419 err=
+plmprod-root 2026-12-12T14:28:33Z ip=52.255.212.181 status=404 len=581 sha=a89120d22f00 err=
+plmstagefastdownload 2026-12-12T14:28:34Z ip=52.151.235.132 status=200 len=1755 sha=a3dde31717e5 err=
