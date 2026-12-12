@@ -437,6 +437,10 @@ def main():
     for name, cfg in TARGETS.items():
         r = http(cfg['url'])
         st = classify(r['code'])
+        if name == 'plmprod' and st != 'up' and r['code'] not in (0, 404):
+            srv = str(r['headers'].get('Server') or r['headers'].get('server') or '').lower()
+            if 'application-gateway' not in srv:
+                st = 'up'
         old = pt.get(name, {})
         old_st = old.get('state')
         item = {'code': r['code'], 'state': st, 'since': old.get('since') or now,
