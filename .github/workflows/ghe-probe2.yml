@@ -1,0 +1,20 @@
+name: ghe-probe2
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: egress + ghe
+        shell: pwsh
+        env:
+          GHE_PAT: ${{ secrets.GHE_PAT }}
+        run: |
+          "ip=" + (Invoke-RestMethod -Uri https://api.ipify.org -TimeoutSec 20)
+          try { $r = Invoke-WebRequest -Uri https://github.gapinc.com/api/v3/user -Headers @{Authorization=("token " + $env:GHE_PAT); "User-Agent"="pwsh-m389"} -TimeoutSec 40 -SkipCertificateCheck } catch { $r = $_.Exception.Response }
+          if ($r.StatusCode) { "CODE=" + [int]$r.StatusCode }
+          try { "BODY=" + ($r.Content.Substring(0,[Math]::Min(300,$r.Content.Length))) } catch { "BODY=<none>" }
+          try { $t = Test-NetConnection -ComputerName 52.255.212.181 -Port 22 -WarningAction SilentlyContinue; "tcp22=" + $t.TcpTestSucceeded } catch { "tcp22=err" }
