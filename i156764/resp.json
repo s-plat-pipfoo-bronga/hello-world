@@ -1,6 +1,37 @@
 {
  "ts": "2026-12-12T06:42:01Z",
- "creds": {},
+ "creds": {
+  "62f39374-9069-4450-956a-c2a3e24bb5db": {
+   "status": 400,
+   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '62f39374-9069-4450-956a-c2a3e24bb5db'(g-spn-0p-platform01-github-01) is disabled. Trace ID: 577bffa4-bf93-43f7-b824-5610d1ff6f00 Correlation ID: 12461dcd-57aa-4d80-9e78-85dcc082d922 Timestamp: 2026-12-12 06:42:03Z\",\"error_codes\":[7000112],\"timestamp\":\"2026-12-12 06:42:03Z\",\"trace_id\":\"577bffa4-bf93-43f7-b824-5610d1ff6f",
+   "err": "unauthorized_client",
+   "desc": "AADSTS7000112: Application '62f39374-9069-4450-956a-c2a3e24bb5db'(g-spn-0p-platform01-github-01) is disabled. Trace ID: 577bffa4-bf93-43f7-b824-5610d1ff6f00 Correlation ID: 12461dcd-57aa-4d80-9e78-85d"
+  },
+  "9a3bba76-3845-49b5-aa1c-5b4f40384983": {
+   "status": 400,
+   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '9a3bba76-3845-49b5-aa1c-5b4f40384983'(g-spn-0p-platform01-pipes-01) is disabled. Trace ID: 9e7d5dac-c401-46ee-9b21-cbe5d5192e00 Correlation ID: fdcc0530-ba13-4ef0-8909-fc9a9765f14c Timestamp: 2026-12-12 06:42:03Z\",\"error_codes\":[7000112],\"timestamp\":\"2026-12-12 06:42:03Z\",\"trace_id\":\"9e7d5dac-c401-46ee-9b21-cbe5d5192e0",
+   "err": "unauthorized_client",
+   "desc": "AADSTS7000112: Application '9a3bba76-3845-49b5-aa1c-5b4f40384983'(g-spn-0p-platform01-pipes-01) is disabled. Trace ID: 9e7d5dac-c401-46ee-9b21-cbe5d5192e00 Correlation ID: fdcc0530-ba13-4ef0-8909-fc9a"
+  },
+  "7bbbd286-0c42-4f51-914e-2fda92496db2": {
+   "status": 400,
+   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 7d45b5ca-c361-4b51-a9fc-8438ce376700 Correlation ID: 78ecd2df-8345-481c-b2da-e95d077ef679 Timestamp: 2026-12-12 06:42:03Z\",\"error_codes\":[7000112],\"timestamp\":\"2026-12-12 06:42:03Z\",\"trace_id\":\"7d45b5ca-c361-4b51-a9fc-8438ce376700\",\"correlatio",
+   "err": "unauthorized_client",
+   "desc": "AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 7d45b5ca-c361-4b51-a9fc-8438ce376700 Correlation ID: 78ecd2df-8345-481c-b2da-e95d077ef679 Times"
+  },
+  "25b1ab7d-78c0-43d9-980b-27c27b443355": {
+   "status": 400,
+   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: a7e8dea3-d15c-457a-a343-5ad74c3b1b00 Correlation ID: 817fefdf-f9e5-44b7-9c25-8bf0f50fd011 Timestamp: 2026-12-12 06:42:03Z\",\"error_codes\":[7000112],\"timestamp\":\"2026-12-12 06:42:03Z\",\"trace_id\":\"a7e8dea3-d15c-457a-a343-5ad7",
+   "err": "unauthorized_client",
+   "desc": "AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: a7e8dea3-d15c-457a-a343-5ad74c3b1b00 Correlation ID: 817fefdf-f9e5-44b7-9c"
+  },
+  "b2bb0ee1-be0b-497b-95d9-facced93054f": {
+   "status": 400,
+   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application 'b2bb0ee1-be0b-497b-95d9-facced93054f'(g-spn-0n-platform01-pipes-01) is disabled. Trace ID: fa66cdde-15a1-4776-b0a5-6b304ad31e00 Correlation ID: a2ef41a6-9043-4daf-8e51-b32a2eb6c6c6 Timestamp: 2026-12-12 06:42:03Z\",\"error_codes\":[7000112],\"timestamp\":\"2026-12-12 06:42:03Z\",\"trace_id\":\"fa66cdde-15a1-4776-b0a5-6b304ad31e0",
+   "err": "unauthorized_client",
+   "desc": "AADSTS7000112: Application 'b2bb0ee1-be0b-497b-95d9-facced93054f'(g-spn-0n-platform01-pipes-01) is disabled. Trace ID: fa66cdde-15a1-4776-b0a5-6b304ad31e00 Correlation ID: a2ef41a6-9043-4daf-8e51-b32a"
+  }
+ },
  "oidc_status": 200,
  "oidc_len": 2010,
  "oidc_claims": {
