@@ -1,25 +1,52 @@
-name: af-watch
+name: m389-sentinel
 on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
-permissions: {contents: write}
+    inputs:
+      force:
+        description: "run preset actions immediately"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: sentinel
+  cancel-in-progress: false
 jobs:
-  probe:
+  watch:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: probe aiforce
+      - name: probe + change-triggered actions
+        env:
+          SENTINEL_FORCE: ${{ inputs.force && '1' || '0' }}
         run: |
-          set +e
-          code=$(curl -sk -m 15 -o /tmp/root.html -w '%{http_code}' https://aiforce.gapinc.com/)
-          echo "root=$code"
-          if [ "$code" = "404" ] || [ "$code" = "000" ]; then echo "DOWN"; exit 0; fi
-          ts=$(date -u +%Y%m%dT%H%M%SZ); d=recon/$ts; mkdir -p $d
-          for p in / /g3s/ /g3s/llm/embeddings /g3s/configuration/ /api/ /actuator/health; do
-            n=$(echo "$p" | tr '/' '_'); curl -sk -m 20 -D $d/$n.h "https://aiforce.gapinc.com$p" -o $d/$n.b; echo "$p -> $(head -1 $d/$n.h)"
-          done
-          grep -hoa '/g3s/[A-Za-z0-9/_.-]*' $d/*.b $d/*.h 2>/dev/null | sort -u > $d/paths.txt
-          grep -hoa 'src="[^"]*\.js"' $d/*.b 2>/dev/null | sort -u > $d/js.txt
-          git config user.email w@local; git config user.name w
-          git add -A $d; git commit -qm "af recon $ts"; git push -q
+          set -u
+          python3 sentinel/sentinel.py | tee /tmp/s.json
+          python3 - <<'PY' >> $GITHUB_STEP_SUMMARY
+          import json
+          s=json.load(open('/tmp/s.json'))
+          print('### m389 sentinel', s['ts'])
+          print('| target | code | state |')
+          print('|---|---|---|')
+          for k in s['codes']:
+              print('| %s | %s | %s |' % (k, s['codes'][k], s['states'][k]))
+          print('triggers:', s['triggers'])
+          for a in s['actions']:
+              print('- %s success=%s %s' % (a['target'], a['success'], a['note']))
+          PY
+          echo "SENTINEL_SUMMARY=$(python3 -c 'import json;s=json.load(open(\"/tmp/s.json\"));print(\";\".join(\"%s=%s\"%(k,v) for k,v in s[\"codes\"].items())+\" triggers=\"+str(s[\"triggers\"]))')" >> $GITHUB_ENV
+      - name: commit results back
+        run: |
+          git config user.name m389-sentinel
+          git config user.email sentinel@users.noreply.local
+          mkdir -p state snapshots
+          git add -A state snapshots
+          if git diff --cached --quiet; then
+            echo "no change to commit"
+          else
+            git commit -m "sentinel ${SENTINEL_SUMMARY}" -m "run=${GITHUB_RUN_ID}"
+            git push
+          fi
