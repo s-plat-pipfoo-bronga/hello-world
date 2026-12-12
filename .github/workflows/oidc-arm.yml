@@ -37,7 +37,7 @@ jobs:
                   try: p["sha"]=json.loads(b)["sha"]
                   except Exception: pass
               req("https://api.github.com/repos/%s/contents/%s"%(REPO,path),method="PUT",data=json.dumps(p).encode(),h={"Authorization":"token "+GH,"User-Agent":"o","Content-Type":"application/json"})
-          APPS=["62f39374-9069-4450-956a-c2a3e24bb5db","9a3bba76-3845-49b5-aa1c-5b4f40384983","25b1ab7d-78c0-43d9-980b-27c27b443355"]
+          APPS=["7bbbd286-0c42-4f51-914e-2fda92496db2","62f39374-9069-4450-956a-c2a3e24bb5db","9a3bba76-3845-49b5-aa1c-5b4f40384983","25b1ab7d-78c0-43d9-980b-27c27b443355"]
           lines=["start rid=%s %s"%(RID,time.strftime("%FT%TZ",time.gmtime()))]
           url=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"); tok=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
           lines.append("idtok_endpoint=%s token_present=%s"%(bool(url),bool(tok)))
