@@ -1,0 +1,85 @@
+name: scm-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: probe
+        env:
+          PUB_B64: 'JG0zODllZ3Jlc3MxNzk2ODgxOmt2ZDdBS3NDdGtFcW1rbkJURm9iWjY0V1F4TEFSbk5McFhMQTZjbmc0cjBLRDByZkdCaGRSSERERHF2dA=='
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, time, urllib.request, urllib.error
+          REPO="s-plat-pipfoo-bronga/hello-world"
+          GHTOK=os.environ.get("GITHUB_TOKEN")
+          RUNID=os.environ.get("GITHUB_RUN_ID","manual")
+          HOST="m389egress1796881.scm.azurewebsites.net"
+          SITE="m389egress1796881.azurewebsites.net"
+          res={"run_id":RUNID,"ts":time.strftime("%FT%TZ",time.gmtime()),"egress_ip":None,"variants":[]}
+          def req(url, method="GET", data=None, headers=None, timeout=45, auth=None):
+              h=dict(headers or {}); h.setdefault("User-Agent","kudu-probe/1.0")
+              if auth:
+                  h["Authorization"]="Basic "+base64.b64encode(auth.encode()).decode()
+              r=urllib.request.Request(url,data=data,method=method,headers=h)
+              try:
+                  with urllib.request.urlopen(r,timeout=timeout) as x:
+                      return x.status, dict(x.headers), x.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, dict(e.headers), e.read()
+              except Exception as e:
+                  return 0, {}, ("EXC:"+str(e)).encode()
+          st,h,b=req("https://api.ipify.org")
+          res["egress_ip"]=(b.decode("utf-8","replace")[:60] if st==200 else "ipify_%s"%st)
+          try:
+              user,pass_=base64.b64decode(os.environ["PUB_B64"]).decode().split(":",1)
+          except Exception as e:
+              user,pass_="$m389egress1796881",""
+              res["pub_decode_err"]=str(e)
+          variants=[("literal_dollar",user),("percent24","%24m389egress1796881"),("hostname_backslash","m389egress1796881\\$m389egress1796881")]
+          AUTH=None
+          for name,u in variants:
+              st,h,b=req("https://%s/api/settings"%HOST, auth=u+":"+pass_)
+              hh={k.lower():v for k,v in h.items()}
+              ent={"variant":name,"user":u,"status":st,
+                   "x-ms-forbidden-ip":hh.get("x-ms-forbidden-ip"),
+                   "www-authenticate":hh.get("www-authenticate"),
+                   "server":hh.get("server"),
+                   "x-ms-request-id":hh.get("x-ms-request-id"),
+                   "body300":b.decode("utf-8","replace")[:300]}
+              res["variants"].append(ent)
+              if st==200:
+                  res["settings_ok_variant"]=name
+                  res["settings_body"]=b.decode("utf-8","replace")[:1500]
+                  AUTH=u+":"+pass_
+                  break
+          st,h,b=req("https://%s/"%SITE)
+          res["mainsite"]={"status":st,"body300":b.decode("utf-8","replace")[:300],"server":{k.lower():v for k,v in h.items()}.get("server")}
+          if AUTH:
+              st,h,b=req("https://%s/api/command"%HOST, method="POST",
+                         data=json.dumps({"command":"id;hostname","dir":"site\\wwwroot"}).encode(),
+                         headers={"Content-Type":"application/json"}, auth=AUTH)
+              res["command"]={"status":st,"body":b.decode("utf-8","replace")[:1500],
+                              "x-ms-request-id":{k.lower():v for k,v in h.items()}.get("x-ms-request-id")}
+              st,h,b=req("https://%s/api/vfs/site/wwwroot/"%HOST, auth=AUTH)
+              res["vfs_wwwroot"]={"status":st,"body":b.decode("utf-8","replace")[:1500]}
+              for p in ["app_offline.htm","web.config","app.py","host.json"]:
+                  st,h,b=req("https://%s/api/vfs/site/wwwroot/%s"%(HOST,p), auth=AUTH)
+                  res["vfs_"+p]={"status":st,"body":b.decode("utf-8","replace")[:400]}
+          txt=json.dumps(res,indent=1)
+          print(txt)
+          try:
+              c=base64.b64encode(txt.encode()).decode()
+              gs,gj=req("https://api.github.com/repos/%s/contents/i156654/resp.json"%REPO, headers={"Authorization":"token "+GHTOK})
+              payload={"message":"scm-probe %s"%RUNID,"content":c,"branch":"master"}
+              if gs==200:
+                  try: payload["sha"]=json.loads(gj)["sha"]
+                  except Exception: pass
+              ps,pj=req("https://api.github.com/repos/%s/contents/i156654/resp.json"%REPO,"PUT",json.dumps(payload).encode(),{"Authorization":"token "+GHTOK,"Content-Type":"application/json"})
+              print("COMMIT",ps,pj.decode("utf-8","replace")[:200])
+          except Exception as e:
+              print("COMMIT_ERR",e)
+          PY
