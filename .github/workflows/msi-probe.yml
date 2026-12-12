@@ -6,6 +6,8 @@ permissions:
 jobs:
   p:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
     timeout-minutes: 8
     steps:
       - name: probe
