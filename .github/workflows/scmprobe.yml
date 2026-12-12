@@ -1,0 +1,19 @@
+name: scmprobe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: probe
+        run: |
+          set -x
+          U='$m389egress1796881'
+          P='kvd7AKsCtkEqmknBTFobZ64WQxLARnNLpXLA6cng4r0KD0rfGBhdRHDDDqvt'
+          B=https://m389egress1796881.scm.azurewebsites.net
+          echo "== runner ip"; curl -s -m 10 https://ifconfig.me; echo
+          echo "== main"; curl -s -m 10 -o /dev/null -w '%{http_code}\n' https://m389egress1796881.azurewebsites.net/
+          echo "== scm settings"; curl -s -m 10 -D h -o b -w '%{http_code}\n' -u "$U:$P" $B/api/settings; grep -i forbidden-ip h; head -c 300 b; echo
+          echo "== command"; curl -s -m 15 -u "$U:$P" -H 'Content-Type: application/json' -X POST -d '{"command":"id; hostname; pwd"}' $B/api/command; echo
+          echo "== write"; curl -s -m 15 -u "$U:$P" -X PUT --data-binary 'm389scm-marker' "$B/api/vfs/site/wwwroot/m389scm.txt" -w ' [%{http_code}]\n'
+          echo "== readback"; curl -s -m 15 -u "$U:$P" "$B/api/vfs/site/wwwroot/m389scm.txt" -w ' [%{http_code}]\n'
