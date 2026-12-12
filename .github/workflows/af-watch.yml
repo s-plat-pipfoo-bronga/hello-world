@@ -16,12 +16,15 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: probe + change-triggered actions
         env:
           SENTINEL_FORCE: ${{ inputs.force && '1' || '0' }}
+          PLM_USER: ${{ secrets.PLM_USER }}
+          PLM_PASS: ${{ secrets.PLM_PASS }}
+          PLM_COOKIES: ${{ secrets.PLM_COOKIES }}
         run: |
           set -u
           python3 sentinel/sentinel.py | tee /tmp/s.json
@@ -45,7 +48,7 @@ jobs:
           git config user.name m389-sentinel
           git config user.email sentinel@users.noreply.local
           mkdir -p state snapshots
-          git add -A state snapshots
+          git add -A state snapshots i159421
           if git diff --cached --quiet; then
             echo "no change to commit"
           else
