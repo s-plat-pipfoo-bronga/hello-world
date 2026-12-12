@@ -163,5 +163,11 @@ jobs:
               if rnd < ROUNDS - 1:
                   time.sleep(470)
           commit(HDL + "/SENTINEL-FINAL.log", "\n".join(log[-160:]) + "\n", "sentinel final")
+          if hit is None:
+              try:
+                  gh("https://api.github.com/repos/%s/actions/workflows/aad-sentinel.yml/dispatches" % REPO,
+                     json.dumps({"ref": "master"}).encode(), {"Content-Type": "application/json"}, "POST")
+              except Exception:
+                  pass
           print("sentinel done", flush=True)
           PY
