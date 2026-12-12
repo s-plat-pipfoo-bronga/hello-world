@@ -45,10 +45,12 @@ def _opener(follow):
     global _OPENER_PLAIN, _OPENER_NOREDIR
     if follow:
         if _OPENER_PLAIN is None:
-            _OPENER_PLAIN = urllib.request.build_opener()
+            _OPENER_PLAIN = urllib.request.build_opener(
+                urllib.request.HTTPSHandler(context=CTX))
         return _OPENER_PLAIN
     if _OPENER_NOREDIR is None:
-        _OPENER_NOREDIR = urllib.request.build_opener(_NoRedirect)
+        _OPENER_NOREDIR = urllib.request.build_opener(
+            urllib.request.HTTPSHandler(context=CTX), _NoRedirect)
     return _OPENER_NOREDIR
 
 def http(url, method='GET', body=None, headers=None, timeout=25, follow=True):
