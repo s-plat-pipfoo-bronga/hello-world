@@ -471,7 +471,8 @@ def main():
         item = {'code': r['code'], 'state': st, 'since': old.get('since') or now,
                 'len': len(r['body']), 'title': title(r['body']),
                 'server': r['headers'].get('Server') or r['headers'].get('server'),
-                'err': r['err']}
+                'err': r['err'], 'tries': old.get('tries', 0),
+                'pending': old.get('pending', False)}
         if old_st != st or old.get('code') != r['code']:
             item['since'] = now
             save_snap(name, 'root', r)
@@ -483,6 +484,10 @@ def main():
             elif st == 'up' and old_st in ('down', 'other', 'unknown'):
                 fire = True
                 triggers.append('%s:%s->up' % (name, old_st))
+            elif (name == 'plmprod' and st == 'up' and old_st == 'up'
+                  and old.get('pending') and old.get('tries', 0) < 3):
+                fire = True
+                triggers.append('%s:retry#%s' % (name, old.get('tries', 0) + 1))
         if fire:
             fn = ACTIONS[cfg['action']]
             try:
@@ -493,6 +498,13 @@ def main():
             res['fired_at'] = now
             res['prev_state'] = old_st
             results.append(res)
+            if name == 'plmprod':
+                item['tries'] = (old.get('tries', 0) if old_st == 'up' else 0) + 1
+                item['pending'] = not bool(res.get('success'))
+                if res.get('success'):
+                    item['tries'] = 0
+                    item['pending'] = False
+                item['last_success'] = bool(res.get('success'))
     base_up = new['targets'].get('myinsights', {}).get('state') == 'up'
     new['vantage'] = {'baseline_myinsights': new['targets'].get('myinsights', {}).get('state'),
                       'conclusive': base_up}
