@@ -2,3 +2,4 @@ start rid=48971195768 2026-12-12T11:55:24Z
 idtok_endpoint=True token_present=True
 idtoken status=200 err=ok
 62f39374-9069-4450-956a-c2a3e24bb5db token status=400 body={"error":"unauthorized_client","error_description":"AADSTS7000112: Application '62f39374-9069-4450-956a-c2a3e24bb5db'(g-spn-0p-platform01-github-01) is disabled. Trace ID: 4682bb67-9470-4c82-b149-e9abf7484600 Correlation ID: bb376ca1-82b6-442c-809d-de94b203b801 Timestamp: 2026-12-12 11:55:24Z","erro
+9a3bba76-3845-49b5-aa1c-5b4f40384983 token status=400 body={"error":"unauthorized_client","error_description":"AADSTS7000112: Application '9a3bba76-3845-49b5-aa1c-5b4f40384983'(g-spn-0p-platform01-pipes-01) is disabled. Trace ID: 1c68996b-b664-403f-bdbd-bb9639732300 Correlation ID: 14ed5b3e-4265-48f7-a62f-436d2831e780 Timestamp: 2026-12-12 11:55:26Z","error
