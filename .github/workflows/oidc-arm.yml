@@ -32,7 +32,7 @@ jobs:
               except Exception as e: return 0,str(e)
           def put(path,text,msg):
               p={"message":msg,"content":base64.b64encode(text.encode()).decode(),"branch":BR}
-              st,b=req("https://api.github.com/repos/%s/contents/%s?ref=%s"%(REPO,path),h={"Authorization":"token "+GH,"User-Agent":"o"})
+              st,b=req("https://api.github.com/repos/%s/contents/%s?ref=%s"%(REPO,path,BR),h={"Authorization":"token "+GH,"User-Agent":"o"})
               if st==200:
                   try: p["sha"]=json.loads(b)["sha"]
                   except Exception: pass
