@@ -55,6 +55,10 @@ def classify(code):
         return 'up'
     return 'other'
 
+def mask(v):
+    v = str(v)
+    return v[:12] + '***' + hashlib.sha256(v.encode()).hexdigest()[:8] if len(v) > 16 else '***'
+
 def title(body):
     m = re.search(rb'<title[^>]*>(.*?)</title>', body[:20000], re.S | re.I)
     return m.group(1).decode('utf-8', 'replace').strip()[:80] if m else ''
@@ -149,6 +153,19 @@ def act_aiforce(extra):
         if 200 <= r['code'] < 300:
             res['saved'].append(name)
     if not res['saved']:
+        minis = {
+          'm1': {"get_embeddings": "def get_embeddings(*a):\n return [[float(c) for c in 'm389']]"},
+          'm2': {"embedding_type": "script", "get_embeddings": "def get_embeddings(*a):\n return [[float(c) for c in 'm389']]"},
+          'm3': {"get_embeddings": "def get_embeddings(*a):\n return [[1.0,2.0,3.0]]"},
+        }
+        for name, body in minis.items():
+            r = http(base + '/g3s/configuration/save_embedding_configuration', 'POST',
+                     json.dumps(body), {'Content-Type': 'application/json',
+                                        'Accept': 'application/json, */*'})
+            save_snap('aiforce', 'mini_' + name, r)
+            if 200 <= r['code'] < 300:
+                res['saved'].append(name)
+    if not res['saved']:
         res['note'] = 'no save variant accepted (WAF/schema)'
         return res
     for i, eb in enumerate(E_BODIES):
@@ -184,7 +201,7 @@ def act_gloss(extra):
         res['probes'][p] = {'code': r['code'], 'len': len(r['body'])}
         for k, v in r['headers'].items():
             if k.lower() == 'authorization':
-                res['authorization_headers'].append('resp-header: ' + v[:160])
+                res['authorization_headers'].append('resp-header: ' + mask(v))
         try:
             txt = r['body'].decode('utf-8', 'replace')
         except Exception:
@@ -193,7 +210,7 @@ def act_gloss(extra):
                              txt, re.I):
             line = m.group(0).strip()
             if len(res['secret_lines']) < 20:
-                res['secret_lines'].append(line[:200])
+                res['secret_lines'].append(mask(line))
     # success = at least one manage path returned real content rather than 403/404 page
     ok = [p for p, v in res['probes'].items() if v['code'] == 200 and v['len'] > 2000]
     res['success'] = bool(ok)
@@ -225,6 +242,7 @@ def main():
                 'err': r['err']}
         if old_st != st or old.get('code') != r['code']:
             item['since'] = now
+            save_snap(name, 'root', r)
         new['targets'][name] = item
         fire = False
         if cfg['action']:
@@ -239,6 +257,9 @@ def main():
             res['fired_at'] = now
             res['prev_state'] = old_st
             results.append(res)
+    base_up = new['targets'].get('myinsights', {}).get('state') == 'up'
+    new['vantage'] = {'baseline_myinsights': new['targets'].get('myinsights', {}).get('state'),
+                      'conclusive': base_up}
     new['last_trigger'] = triggers[-1] if triggers else prev.get('last_trigger')
     new['last_actions'] = results if results else []
     os.makedirs(os.path.dirname(STATE), exist_ok=True)

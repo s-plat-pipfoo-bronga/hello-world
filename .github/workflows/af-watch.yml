@@ -33,11 +33,13 @@ jobs:
           print('|---|---|---|')
           for k in s['codes']:
               print('| %s | %s | %s |' % (k, s['codes'][k], s['states'][k]))
+          print('vantage:', s.get('vantage'))
           print('triggers:', s['triggers'])
           for a in s['actions']:
               print('- %s success=%s %s' % (a['target'], a['success'], a['note']))
           PY
-          echo "SENTINEL_SUMMARY=$(python3 -c 'import json;s=json.load(open(\"/tmp/s.json\"));print(\";\".join(\"%s=%s\"%(k,v) for k,v in s[\"codes\"].items())+\" triggers=\"+str(s[\"triggers\"]))')" >> $GITHUB_ENV
+          python3 -c "import json;s=json.load(open('/tmp/s.json'));print(';'.join('%s=%s'%(k,v) for k,v in s['codes'].items())+' triggers='+str(s['triggers'])+' vantage='+str(s.get('vantage')))" > /tmp/sum.txt
+          echo "SENTINEL_SUMMARY=$(cat /tmp/sum.txt)" >> $GITHUB_ENV
       - name: commit results back
         run: |
           git config user.name m389-sentinel
