@@ -1,77 +1,6 @@
 {
  "guard": "m389 sentinel v2 (change-triggered)",
- "last_actions": [
-  {
-   "decoded": null,
-   "discovery": {
-    "/g3s/docs": 404,
-    "/g3s/health": 404,
-    "/g3s/openapi.json": 404
-   },
-   "fired_at": "2026-12-12T03:46:36.214637Z",
-   "note": "no save variant accepted (WAF/schema)",
-   "prev_state": "down",
-   "saved": [],
-   "success": false,
-   "target": "aiforce"
-  },
-  {
-   "authorization_headers": [],
-   "encoding": null,
-   "fired_at": "2026-12-12T03:46:36.214637Z",
-   "note": "no _manage content (still down/blocked)",
-   "prev_state": "down",
-   "probes": {
-    "beans": {
-     "code": 403,
-     "len": 0
-    },
-    "configprops": {
-     "code": 403,
-     "len": 0
-    },
-    "enc:..%255c_%256Dmanage%255c": {
-     "code": 403,
-     "len": 0
-    },
-    "enc:..%5c_%256Dmanage%255c": {
-     "code": 403,
-     "len": 0
-    },
-    "enc:..%5c_%256Dmanage%2F": {
-     "code": 403,
-     "len": 0
-    },
-    "enc:..%5c_%256dmanage%5c": {
-     "code": 403,
-     "len": 0
-    },
-    "env": {
-     "code": 403,
-     "len": 0
-    },
-    "gateway%255croutes": {
-     "code": 403,
-     "len": 0
-    },
-    "integrations": {
-     "code": 403,
-     "len": 0
-    },
-    "logfile": {
-     "code": 403,
-     "len": 0
-    },
-    "loggers": {
-     "code": 403,
-     "len": 0
-    }
-   },
-   "secret_lines": [],
-   "success": false,
-   "target": "gloss"
-  }
- ],
+ "last_actions": [],
  "last_trigger": null,
  "targets": {
   "aiforce": {
@@ -82,6 +11,15 @@
    "since": "2026-12-12T01:21:57.925297Z",
    "state": "down",
    "title": "404 Not Found"
+  },
+  "api_azeus": {
+   "code": 0,
+   "err": "<urlopen error [Errno 111] Connection refused>",
+   "len": 0,
+   "server": null,
+   "since": "2026-12-12T03:53:42.201213Z",
+   "state": "down",
+   "title": ""
   },
   "gloss": {
    "code": 502,
@@ -100,6 +38,42 @@
    "since": "2026-12-12T01:21:57.925297Z",
    "state": "up",
    "title": "MyInsights 360"
+  },
+  "origin_azeus_root": {
+   "code": 0,
+   "err": "<urlopen error [Errno 111] Connection refused>",
+   "len": 0,
+   "server": null,
+   "since": "2026-12-12T03:53:42.201213Z",
+   "state": "down",
+   "title": ""
+  },
+  "origin_azeus_www": {
+   "code": 0,
+   "err": "<urlopen error [Errno 111] Connection refused>",
+   "len": 0,
+   "server": null,
+   "since": "2026-12-12T03:53:42.201213Z",
+   "state": "down",
+   "title": ""
+  },
+  "origin_www_ip": {
+   "code": 0,
+   "err": "<urlopen error timed out>",
+   "len": 0,
+   "server": null,
+   "since": "2026-12-12T03:53:42.201213Z",
+   "state": "down",
+   "title": ""
+  },
+  "secure_www_ctl": {
+   "code": 200,
+   "err": null,
+   "len": 987362,
+   "server": null,
+   "since": "2026-12-12T03:53:42.201213Z",
+   "state": "up",
+   "title": "Checkout"
   }
  },
  "vantage": {
