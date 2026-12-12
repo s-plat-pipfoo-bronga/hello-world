@@ -52,7 +52,7 @@ jobs:
               if found: break
               time.sleep(45)
           ok="YES" if found else "NO"
-          commit("i157630/loop.txt","\n".join(lines)+"\nFOUND="+ok+"\n")
+          commit("i157630/loop.txt","\n".join(lines)+"\nFOUND="+ok+"\n","loop %s"%ok)
           if found:
               commit("i157630/TOKEN-%s.json"%found[0][:8],found[1],"TOKEN "+found[0][:8])
               print("TOKEN SAVED")
