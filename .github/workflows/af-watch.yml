@@ -50,5 +50,11 @@ jobs:
             echo "no change to commit"
           else
             git commit -m "sentinel ${SENTINEL_SUMMARY}" -m "run=${GITHUB_RUN_ID}"
-            git push
+            ok=0
+            for i in 1 2 3; do
+              if git push -q; then ok=1; break; fi
+              git pull -q --rebase origin master || true
+              sleep 2
+            done
+            [ "$ok" = 1 ] || echo "push skipped after retries (concurrent update)"
           fi
