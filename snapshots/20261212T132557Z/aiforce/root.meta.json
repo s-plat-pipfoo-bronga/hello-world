@@ -1,0 +1,11 @@
+{
+ "url": "root",
+ "code": 0,
+ "len": 0,
+ "sha256": "e3b0c44298fc1c149afbf4c8996fb924",
+ "content_type": "",
+ "server": null,
+ "location": null,
+ "ms": 139,
+ "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'aiforce.gapinc.com'. (_ssl.c:1081)>"
+}
