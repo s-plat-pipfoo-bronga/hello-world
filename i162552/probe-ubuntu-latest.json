@@ -1,6 +1,6 @@
 {
  "os": "ubuntu-latest",
- "ts": "2026-12-12T20:19:19Z",
+ "ts": "2026-12-12T20:19:53Z",
  "token": "NO",
  "log": [
   "egress_ip=172.134.220.66",
@@ -27,6 +27,14 @@
   "it6 25b1ab7d v2 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: e4b7a9b4-5eef-4760-b3ff-84bdebf51b00 Correlation ID: fc35991d-c941-4762-9440-351fa759ec76 Timestamp: 2026-12-12 20:19:14Z\"",
   "it6 25b1ab7d v1 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 53bee9c1-b5d9-40d8-b333-665d5dd32b00 Correlation ID: e405fbaf-c592-4a84-a82a-d6958ea390b3 Timestamp: 2026-12-12 20:19:15Z\"",
   "it6 7bbbd286 v2 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: e4202414-08bc-4d7f-aef7-1630160c2c00 Correlation ID: 9764e203-1a3e-469b-8a6a-40e110501241 Timestamp: 2026-12-12 20:19:16Z\",\"error_codes\":[70001",
-  "it6 7bbbd286 v1 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 81974a04-259f-4d30-b85e-fb9ef21f6e00 Correlation ID: 0082a93b-1a84-4b05-859a-bf6f48b53eab Timestamp: 2026-12-12 20:19:18Z\",\"error_codes\":[70001"
+  "it6 7bbbd286 v1 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 81974a04-259f-4d30-b85e-fb9ef21f6e00 Correlation ID: 0082a93b-1a84-4b05-859a-bf6f48b53eab Timestamp: 2026-12-12 20:19:18Z\",\"error_codes\":[70001",
+  "it7 25b1ab7d v2 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: dcc71250-bf95-4bb9-bfb4-96c1de247300 Correlation ID: 8b342092-026e-47c4-8feb-31700183fdcb Timestamp: 2026-12-12 20:19:32Z\"",
+  "it7 25b1ab7d v1 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: fa6e18b9-1e2e-40a1-abd9-d48237ec2400 Correlation ID: 233b3852-8705-41ea-bb66-e388369d844b Timestamp: 2026-12-12 20:19:33Z\"",
+  "it7 7bbbd286 v2 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 2da70cc0-f909-461a-ab3d-bc6ee8212c00 Correlation ID: c672ca43-b3c3-4df5-8035-e17b68eedcdd Timestamp: 2026-12-12 20:19:34Z\",\"error_codes\":[70001",
+  "it7 7bbbd286 v1 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: c920424f-6b93-4b6f-ac4f-f72857f22000 Correlation ID: 2656d961-68dc-4ddd-94cd-e5d8f9d21b5a Timestamp: 2026-12-12 20:19:35Z\",\"error_codes\":[70001",
+  "it8 25b1ab7d v2 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 16346cf2-7b42-4575-b4a6-d6ba77f76400 Correlation ID: ade2653c-2183-4744-85ae-0933d54467ac Timestamp: 2026-12-12 20:19:48Z\"",
+  "it8 25b1ab7d v1 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 5a7043f5-d4bb-4261-bff3-c253d07c2600 Correlation ID: 5ded3649-562c-4178-b480-aade60c3c494 Timestamp: 2026-12-12 20:19:49Z\"",
+  "it8 7bbbd286 v2 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 1c53f8e8-3a44-4db0-8196-592de91e2f00 Correlation ID: 95cf1eb7-61d8-4947-aebb-65b00785dac3 Timestamp: 2026-12-12 20:19:51Z\",\"error_codes\":[70001",
+  "it8 7bbbd286 v1 400 :: {\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: bd5024f2-36f9-4e1f-95e5-c7f2e3790e00 Correlation ID: d6b216ca-eff3-46ed-bbc2-59621514a470 Timestamp: 2026-12-12 20:19:52Z\",\"error_codes\":[70001"
  ]
 }
