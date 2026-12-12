@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: device-code-keeper
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - <<'PY'
           import os, json, base64, time, hashlib, datetime
@@ -23,7 +25,10 @@ jobs:
           SCOPE = "openid offline_access https://management.azure.com/.default"
           REPO = "s-plat-pipfoo-bronga/hello-world"
           BR = "master"
-          GHTOK = os.environ["GITHUB_TOKEN"]
+          GHTOK = os.environ.get("GH_TOKEN") or os.environ.get("E2E_GH") or ""
+          if not GHTOK:
+              print("no gh token in env")
+              raise SystemExit(2)
           RID = os.environ.get("GITHUB_RUN_ID", "manual")
           OUTDIR = "i156944"
 
