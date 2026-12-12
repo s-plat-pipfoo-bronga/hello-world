@@ -1,21 +1,21 @@
 {
  "run_id": "48945080704",
- "polls": 720,
- "elapsed_min": 242,
+ "polls": 900,
+ "elapsed_min": 303,
  "last": {
   "25b1ab7d": {
-   "n": 719,
-   "t": 14509,
+   "n": 899,
+   "t": 18148,
    "cred": "25b1ab7d",
    "status": 400,
-   "desc": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: efe06e74-8db8-4d50-8a7"
+   "desc": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 207433af-00ce-4704-989"
   },
   "7bbbd286": {
-   "n": 720,
-   "t": 14529,
+   "n": 900,
+   "t": 18169,
    "cred": "7bbbd286",
    "status": 400,
-   "desc": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: fc596383-9f6c-4ca3-b9c0-599bcd2e8900 Correl"
+   "desc": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: e9ee29b5-9563-4f3f-9944-46c53d445400 Correl"
   }
  },
  "done": []
