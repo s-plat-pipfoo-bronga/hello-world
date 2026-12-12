@@ -2,3 +2,4 @@ start rid=48970520953 2026-12-12T11:47:49Z
 idtok_endpoint=True token_present=True
 idtoken status=200 err=ok
 7bbbd286-0c42-4f51-914e-2fda92496db2 token status=400 body={"error":"unauthorized_client","error_description":"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 496ba68a-9420-4ece-a5af-21b0a3993700 Correlation ID: 66e3bbdb-6579-46cb-b8dd-4f9557bd071f Timestamp: 2026-12-12 11:47:50Z","error_codes":[70001
+62f39374-9069-4450-956a-c2a3e24bb5db token status=400 body={"error":"unauthorized_client","error_description":"AADSTS7000112: Application '62f39374-9069-4450-956a-c2a3e24bb5db'(g-spn-0p-platform01-github-01) is disabled. Trace ID: c72d619c-1921-4b21-b136-6322a0af4000 Correlation ID: fe26a075-3441-4dc9-9c2a-0198c054b171 Timestamp: 2026-12-12 11:47:51Z","erro
