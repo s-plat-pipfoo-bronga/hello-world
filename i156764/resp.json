@@ -66,5 +66,6 @@
   "workflow": "oidc-test",
   "workflow_ref": "s-plat-pipfoo-bronga/hello-world/.github/workflows/oidc-test.yml@refs/heads/master",
   "workflow_sha": "9d41ae52858e4bd35565b4fac674734ec18edce8"
- }
+ },
+ "arm": {}
 }
