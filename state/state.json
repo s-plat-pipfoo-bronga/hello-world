@@ -1,0 +1,88 @@
+{
+ "guard": "m389 sentinel v2 (change-triggered)",
+ "last_actions": [
+  {
+   "decoded": null,
+   "discovery": {
+    "/g3s/docs": 404,
+    "/g3s/health": 404,
+    "/g3s/openapi.json": 404
+   },
+   "fired_at": "2026-12-12T01:21:57.925297Z",
+   "note": "no save variant accepted (WAF/schema)",
+   "prev_state": null,
+   "saved": [],
+   "success": false,
+   "target": "aiforce"
+  },
+  {
+   "authorization_headers": [],
+   "fired_at": "2026-12-12T01:21:57.925297Z",
+   "note": "no _manage content (still down/blocked)",
+   "prev_state": null,
+   "probes": {
+    "beans": {
+     "code": 403,
+     "len": 0
+    },
+    "configprops": {
+     "code": 403,
+     "len": 0
+    },
+    "env": {
+     "code": 403,
+     "len": 0
+    },
+    "gateway%255croutes": {
+     "code": 403,
+     "len": 0
+    },
+    "integrations": {
+     "code": 403,
+     "len": 0
+    },
+    "logfile": {
+     "code": 403,
+     "len": 0
+    },
+    "loggers": {
+     "code": 403,
+     "len": 0
+    }
+   },
+   "secret_lines": [],
+   "success": false,
+   "target": "gloss"
+  }
+ ],
+ "last_trigger": null,
+ "targets": {
+  "aiforce": {
+   "code": 404,
+   "err": null,
+   "len": 581,
+   "server": "Microsoft-Azure-Application-Gateway/v2",
+   "since": "2026-12-12T01:21:57.925297Z",
+   "state": "down",
+   "title": "404 Not Found"
+  },
+  "gloss": {
+   "code": 502,
+   "err": null,
+   "len": 585,
+   "server": "Microsoft-Azure-Application-Gateway/v2",
+   "since": "2026-12-12T01:21:57.925297Z",
+   "state": "down",
+   "title": "502 Bad Gateway"
+  },
+  "myinsights": {
+   "code": 200,
+   "err": null,
+   "len": 3048,
+   "server": "istio-envoy",
+   "since": "2026-12-12T01:21:57.925297Z",
+   "state": "up",
+   "title": "MyInsights 360"
+  }
+ }
+}
