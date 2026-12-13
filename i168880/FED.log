@@ -1,0 +1,11 @@
+start rid=49089374634 2026-12-13T08:51:40Z
+idtok_ep=True tk=True
+idtok_claims iss=https://token.actions.githubusercontent.com aud=api://AzureADTokenExchange sub=repo:s-plat-pipfoo-bronga/hello-world:ref:refs/heads/master
+r0 25b1ab7d-78c0-43d9-980b-27c27b443355 status=400 code=7000112 desc=AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 07580ce1-438f-46be-90c9-ce8af7f81700 Correlation ID: 3fb2dbbb-a09d-4021-85
+r0 5fcba163-ab35-4b46-be72-a52c2f6539f3 status=400 code=7000112 desc=AADSTS7000112: Application '5fcba163-ab35-4b46-be72-a52c2f6539f3'(sp-pipes-jenkins-prod) is disabled. Trace ID: a989bf1c-fdd9-4f43-850c-98f37d796300 Correlation ID: 4e2b3c4d-7685-4186-b665-75e9f878e60
+--sleep35-- 08:52:16Z
+r1 25b1ab7d-78c0-43d9-980b-27c27b443355 status=400 code=7000112 desc=AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 54be0f15-ffe2-4def-91aa-55217c298500 Correlation ID: 71a3b9e7-38f8-4aa5-b5
+r1 5fcba163-ab35-4b46-be72-a52c2f6539f3 status=400 code=7000112 desc=AADSTS7000112: Application '5fcba163-ab35-4b46-be72-a52c2f6539f3'(sp-pipes-jenkins-prod) is disabled. Trace ID: d0522738-400c-4c1e-9dd2-51fb62c64a00 Correlation ID: ed4b1c19-0f98-4787-8b71-ab45d7ea666
+--sleep35-- 08:52:51Z
+r2 25b1ab7d-78c0-43d9-980b-27c27b443355 status=400 code=7000112 desc=AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: f4bd2e37-c183-415a-a42a-d18dafa73f00 Correlation ID: cea6a49a-2c63-4540-ab
+r2 5fcba163-ab35-4b46-be72-a52c2f6539f3 status=400 code=7000112 desc=AADSTS7000112: Application '5fcba163-ab35-4b46-be72-a52c2f6539f3'(sp-pipes-jenkins-prod) is disabled. Trace ID: 15c4e2db-1225-4681-b085-4af079677200 Correlation ID: 96783ede-8401-41ab-a99a-a1222b654a5
