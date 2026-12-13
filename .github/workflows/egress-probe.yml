@@ -1,0 +1,23 @@
+name: egress-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: probe8172
+        run: |
+          U='$m389egress1796881'
+          P='kvd7AKsCtkEqmknBTFobZ64WQxLARnNLpXLA6cng4r0KD0rfGBhdRHDDDqvt'
+          echo "== runner"; curl -s -m 10 https://ifconfig.me; echo
+          req(){ echo "---- $1"; shift; curl -sk -m 12 -o /dev/null -D - "$@" 2>&1 | grep -Ei '^(HTTP/|server:|www-authenticate:|location:|content-length:)' | tr -d '\r'; echo; }
+          req "8172 GET noauth scm" https://m389egress1796881.scm.azurewebsites.net:8172/
+          req "8172 GET auth scm" -u "$U:$P" https://m389egress1796881.scm.azurewebsites.net:8172/
+          req "8172 POST msdeploy.axd CL0 auth" -X POST -H 'Content-Length: 0' -u "$U:$P" 'https://m389egress1796881.scm.azurewebsites.net:8172/msdeploy.axd?method=capabilities'
+          req "publish443 api/settings auth" -H 'Host: m389egress1796881.publish.azurewebsites.net' -u "$U:$P" https://waws-prod-blu-565.publish.azurewebsites.windows.net/api/settings
+          req "drip98:443 Host=publish" --resolve 'm389egress1796881.publish.azurewebsites.net:443:48.202.240.98' https://m389egress1796881.publish.azurewebsites.net/
+          req "drip98:443 Host=scm" --resolve 'm389egress1796881.scm.azurewebsites.net:443:48.202.240.98' https://m389egress1796881.scm.azurewebsites.net/
+          req "drip98:443 Host=ftpfront" --resolve 'waws-prod-blu-565.ftp.azurewebsites.windows.net:443:48.202.240.98' https://waws-prod-blu-565.ftp.azurewebsites.windows.net/
+          echo "== msdeploy capabilities body"
+          curl -sk -m 15 -u "$U:$P" -X POST -H 'Content-Length: 0' 'https://m389egress1796881.scm.azurewebsites.net:8172/msdeploy.axd?method=capabilities' | head -c 600; echo
+          echo "== done"
