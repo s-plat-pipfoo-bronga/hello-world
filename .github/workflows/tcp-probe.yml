@@ -1,0 +1,31 @@
+name: tcp-ssh-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: probe
+        run: |
+          U='$m389egress1796881'
+          P='kvd7AKsCtkEqmknBTFobZ64WQxLARnNLpXLA6cng4r0KD0rfGBhdRHDDDqvt'
+          echo "== runner ip"; curl -s -m 10 https://ifconfig.me; echo
+          tcp(){ h=$1; p=$2; l=$3; echo "---- TCP $l $h:$p"; timeout 8 bash -c "exec 3<>/dev/tcp/$h/$p" 2>/dev/null && echo CONNECT_OK || echo CONNECT_FAIL; }
+          ban(){ h=$1; p=$2; l=$3; echo "---- BANNER $l $h:$p"; timeout 9 bash -c "exec 3<>/dev/tcp/$h/$p; timeout 4 head -c 160 <&3" 2>&1 | head -3; echo; }
+          for port in 2222 8172 443; do tcp m389egress1796881.scm.azurewebsites.net $port SCMHOST; done
+          echo "---- DNS region scm"; getent hosts waws-prod-blu-565.scm.azurewebsites.windows.net || echo REGION_SCM_NXDOMAIN
+          for port in 2222 8172 443; do tcp waws-prod-blu-565.scm.azurewebsites.windows.net $port REGIONSCM; done
+          for port in 2222 8172; do tcp 20.119.16.56 $port SIPIP; done
+          ban m389egress1796881.scm.azurewebsites.net 2222 SCMHOST
+          ban 20.119.16.56 2222 SIPIP
+          echo "== port2222 status"; R1=$(timeout 8 bash -c "exec 3<>/dev/tcp/m389egress1796881.scm.azurewebsites.net/2222 && echo OK" 2>/dev/null); echo "R1=$R1"
+          if [ "$R1" = "OK" ]; then
+            command -v sshpass >/dev/null || (sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq sshpass >/dev/null 2>&1)
+            for tgt in m389egress1796881.scm.azurewebsites.net 20.119.16.56; do
+              echo "---- SSH $tgt:2222"
+              SSHPASS="$P" timeout 30 sshpass -e ssh -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no -o ConnectTimeout=12 "$U@$tgt" 'id; hostname; uname -a' 2>&1 | tail -12
+            done
+          else
+            echo "SKIP ssh: 2222 not connectable"
+          fi
+          echo "== done"
