@@ -1,0 +1,23 @@
+ts=2026-12-13T07:22:30Z
+runner_ip=20.169.113.208
+[http80] http=000 rc=28 size=0 err=curl: (28) Connection timed out after 12001 milliseconds 
+
+
+[http80_ip] http=000 rc=28 size=0 err=curl: (28) Connection timed out after 12003 milliseconds 
+
+
+[https_ip] http= rc=2 size=0 err=curl: option --resolve github.gapinc.com:443:52.255.212.181 https://github.gapin
+
+
+[xff] http=403 rc=0 size=581 err=
+Server: Microsoft-Azure-Application-Gateway/v2 
+<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center>
+[xreal] http=403 rc=0 size=581 err=
+Server: Microsoft-Azure-Application-Gateway/v2 
+<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center>
+[xclientit] http=403 rc=0 size=581 err=
+Server: Microsoft-Azure-Application-Gateway/v2 
+<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center>
+[root_html] http=403 rc=0 size=581 err=
+Server: Microsoft-Azure-Application-Gateway/v2 
+<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center>
