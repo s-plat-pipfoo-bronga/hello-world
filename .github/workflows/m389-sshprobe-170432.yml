@@ -6,14 +6,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: tcp-probe
+      - name: controls
         run: |
           set +e
           echo "runner_ip=$(curl -s https://api.ipify.org)"
-          for hp in press-acc.azurewebsites.net:2222 press-acc.scm.azurewebsites.net:2222 press-prod-staging.azurewebsites.net:2222 press-prod.azurewebsites.net:2222 press-acc.azurewebsites.net:22 press-acc.scm.azurewebsites.net:22; do
+          for hp in github.com:22 portquiz.net:22 portquiz.net:2222 ssh.github.com:443 press-acc.azurewebsites.net:443; do
             h=${hp%:*}; p=${hp##*:}
             echo "=== $h:$p"
             timeout 12 nc -vz -w 8 "$h" "$p"; echo "nc_exit=$?"
-            timeout 12 bash -c "exec 3<>/dev/tcp/$h/$p && timeout 8 head -c 120 <&3" | xxd -l 120; echo "read_done"
+            timeout 10 bash -c "exec 3<>/dev/tcp/$h/$p && timeout 6 head -c 80 <&3" | xxd -l 80; echo "read_done"
           done
           echo "ALLDONE"
