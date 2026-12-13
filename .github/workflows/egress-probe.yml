@@ -1,0 +1,18 @@
+name: egress-probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          echo "== runner ip"
+          curl -s --max-time 8 https://api.ipify.org || true
+          echo
+          echo "== scm root"
+          curl -s -D - -o /dev/null --max-time 15 https://m389egress1796881.scm.azurewebsites.net/ || true
+          echo "== scm api/settings"
+          curl -s -D - -o /dev/null --max-time 15 https://m389egress1796881.scm.azurewebsites.net/api/settings || true
+          echo "== main"
+          curl -s -o /dev/null -w '%{http_code} %{size_download}\n' --max-time 15 https://m389egress1796881.azurewebsites.net/ || true
