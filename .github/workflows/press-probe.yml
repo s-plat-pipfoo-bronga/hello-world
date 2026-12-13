@@ -1,0 +1,19 @@
+name: press-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: probe
+        run: |
+          echo "== runner egress"; curl -s -m 10 https://ifconfig.me; echo; curl -s -m 10 https://api.ipify.org; echo
+          t(){ h=$1; p=$2; echo "---- TCP $h:$p"; timeout 8 bash -c "exec 3<>/dev/tcp/$h/$p" 2>e.txt && echo CONNECT_OK || { echo CONNECT_FAIL; head -c 120 e.txt; echo; }; }
+          t 1.1.1.1 443
+          t 185.134.16.87 443
+          t 185.134.16.87 22
+          t 185.134.16.87 65000
+          t 185.134.16.88 22
+          t 185.134.16.89 22
+          echo "== banner 87:22"; timeout 6 bash -c 'exec 3<>/dev/tcp/185.134.16.87/22; timeout 3 head -c 120 <&3' 2>&1 | head -3
+          echo "== done"
