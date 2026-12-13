@@ -1,0 +1,6 @@
+IDT ok iss=https://token.actions.githubusercontent.com sub=repo:s-plat-pipfoo-bronga/hello-world:ref:refs/heads/master aud=api://AzureADTokenExchange repoVis=public
+7952e75e status=401 code=70025 AADSTS70025: The client '7952e75e-3194-4d40-b20a-9d8bede15225'(g-spn-0n-platform01-acr-01) has no configured federated identity credentials. Trace ID: 04e6ae65-
+0ab3e808 status=401 code=70025 AADSTS70025: The client '0ab3e808-ed59-4408-ae50-10e874571422'(g-spn-0n-platform01-acr-readonly-01) has no configured federated identity credentials. Trace ID: 
+59547964 status=401 code=70025 AADSTS70025: The client '59547964-1d2d-4100-95ba-b81a8458283a'(g-spn-0p-platform01-acr-01) has no configured federated identity credentials. Trace ID: 664479c0-
+757069f4 status=401 code=70025 AADSTS70025: The client '757069f4-bbee-42a0-8818-a93cf4a36887'(g-spn-0p-platform01-acr-readonly-01) has no configured federated identity credentials. Trace ID: 
+FOUND=NO
