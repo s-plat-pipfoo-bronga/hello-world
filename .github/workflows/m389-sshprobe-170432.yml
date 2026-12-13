@@ -8,10 +8,12 @@ jobs:
     steps:
       - name: tcp-probe
         run: |
-          echo "runner_ip=$(curl -s https://api.ipify.org)"; echo
-          for hp in press-prod-staging.azurewebsites.net:22 press-prod-staging.azurewebsites.net:2222 press-acc.azurewebsites.net:22 press-acc.azurewebsites.net:2222 press-prod.azurewebsites.net:22 press-prod.azurewebsites.net:2222 press-acc.scm.azurewebsites.net:2222; do
+          set +e
+          echo "runner_ip=$(curl -s https://api.ipify.org)"
+          for hp in press-acc.azurewebsites.net:2222 press-acc.scm.azurewebsites.net:2222 press-prod-staging.azurewebsites.net:2222 press-prod.azurewebsites.net:2222 press-acc.azurewebsites.net:22 press-acc.scm.azurewebsites.net:22; do
             h=${hp%:*}; p=${hp##*:}
             echo "=== $h:$p"
             timeout 12 nc -vz -w 8 "$h" "$p"; echo "nc_exit=$?"
             timeout 12 bash -c "exec 3<>/dev/tcp/$h/$p && timeout 8 head -c 120 <&3" | xxd -l 120; echo "read_done"
           done
+          echo "ALLDONE"
