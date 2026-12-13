@@ -1,6 +1,4 @@
-start rid=49063162192 2026-12-13T03:45:46Z
+start rid=49063830068 2026-12-13T03:53:44Z
 idtok_endpoint=True token_present=True
 idtoken status=200 err=ok
-62f39374-9069-4450-956a-c2a3e24bb5db token status=400 body={"error":"unauthorized_client","error_description":"AADSTS7000112: Application '62f39374-9069-4450-956a-c2a3e24bb5db'(g-spn-0p-platform01-github-01) is disabled. Trace ID: cf9e6983-8ffc-49ec-bf28-20c9d01a2800 Correlation ID: 1f3325f6-8ad8-432c-ae9d-14cd527ad009 Timestamp: 2026-12-13 03:45:46Z","erro
-9a3bba76-3845-49b5-aa1c-5b4f40384983 token status=400 body={"error":"unauthorized_client","error_description":"AADSTS7000112: Application '9a3bba76-3845-49b5-aa1c-5b4f40384983'(g-spn-0p-platform01-pipes-01) is disabled. Trace ID: 3744d6a6-23ad-4154-8b84-ff5b71b75900 Correlation ID: 300fe8ba-1c59-47a3-a73b-2f68f702a455 Timestamp: 2026-12-13 03:45:47Z","error
-25b1ab7d-78c0-43d9-980b-27c27b443355 token status=400 body={"error":"unauthorized_client","error_description":"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: fde0444a-deaa-486e-88a8-85db01492f00 Correlation ID: 85729623-db87-4136-bfc2-c78427893303 Timestamp: 2026-12-13 03:45:49Z"
+62f39374-9069-4450-956a-c2a3e24bb5db token status=400 body={"error":"unauthorized_client","error_description":"AADSTS7000112: Application '62f39374-9069-4450-956a-c2a3e24bb5db'(g-spn-0p-platform01-github-01) is disabled. Trace ID: a0f87eaf-2a71-435d-81e1-772ae45d2300 Correlation ID: 303f2b5d-03bf-442d-936d-76f1ec610d0c Timestamp: 2026-12-13 03:53:44Z","erro
