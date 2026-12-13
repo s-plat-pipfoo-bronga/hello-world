@@ -1,0 +1,13 @@
+ts=2026-12-13T07:20:51Z
+runner_ip=52.148.3.230
+dns=52.255.212.181,
+[anon_user] http=403 rc=0 size=581 err=
+<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> <!-- a padding to dis
+[tok_user] http=403 rc=0 size=581 err=
+<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> <!-- a padding to dis
+[tok_rate] http=403 rc=0 size=581 err=
+<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> <!-- a padding to dis
+[tok_repo] http=403 rc=0 size=581 err=
+<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> <!-- a padding to dis
+[tok_user_accept] http=403 rc=0 size=581 err=
+<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> <!-- a padding to dis
