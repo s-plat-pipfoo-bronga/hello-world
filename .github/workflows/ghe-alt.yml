@@ -10,13 +10,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set +e
           set -u
           R=https://github.gapinc.com
           OUT=/tmp/o.txt; : > $OUT
           echo "ts=$(date -u +%FT%TZ)" >> $OUT
           echo "runner_ip=$(curl -sS -m 8 https://api.ipify.org || echo NA)" >> $OUT
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-          q(){ n=$1; shift; rm -f /tmp/b /tmp/h; c=$(curl -sS -m 20 -o /tmp/b -D /tmp/h -w '%{http_code}' -A "$UA" "$@" 2>/tmp/e); rc=$?; sz=$(wc -c </tmp/b 2>/dev/null || echo 0); echo "[$n] http=$c rc=$rc size=$sz err=$(head -c 80 /tmp/e | tr '\n' ' ')" >> $OUT; grep -aiE '^(server|location|x-azure-ref|x-msedge-ref|www-authenticate):' /tmp/h 2>/dev/null | tr '\n' ' ' >> $OUT; echo >> $OUT; head -c 160 /tmp/b | tr '\n' ' ' >> $OUT; echo >> $OUT; }
+          q(){ n=$1; shift; rm -f /tmp/b /tmp/h; c=$(curl -sS -m 12 -o /tmp/b -D /tmp/h -w '%{http_code}' -A "$UA" "$@" 2>/tmp/e); rc=$?; sz=$(wc -c </tmp/b 2>/dev/null || echo 0); echo "[$n] http=$c rc=$rc size=$sz err=$(head -c 80 /tmp/e | tr '\n' ' ')" >> $OUT; grep -aiE '^(server|location|x-azure-ref|x-msedge-ref|www-authenticate):' /tmp/h 2>/dev/null | tr '\n' ' ' >> $OUT; echo >> $OUT; head -c 160 /tmp/b | tr '\n' ' ' >> $OUT; echo >> $OUT; }
           q http80 "http://github.gapinc.com/api/v3/user"
           q http80_ip "http://52.255.212.181/api/v3/user" -H "Host: github.gapinc.com"
           q https_ip "--resolve github.gapinc.com:443:52.255.212.181 $R/api/v3/user"
