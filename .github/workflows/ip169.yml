@@ -26,4 +26,4 @@ jobs:
           echo "== ca-643"; curl -s -m 15 -o t1 -w '%{http_code}\n' -d grant_type=client_credentials -d client_id=b2bb0ee1-be0b-497b-95d9-facced93054f --data-urlencode 'client_secret=$S1' --data-urlencode 'scope=https://management.azure.com/.default' $T; head -c 400 t1; echo
           echo "== ca-642"; curl -s -m 15 -o t2 -w '%{http_code}\n' -d grant_type=client_credentials -d client_id=5fcba163-ab35-4b46-be72-a52c2f6539f3 --data-urlencode 'client_secret=$S2' --data-urlencode 'scope=https://management.azure.com/.default' $T; head -c 400 t2; echo
           echo "== acr v2"; curl -s -m 10 -o /dev/null -w '%{http_code}\n' https://gacr2nnonprod.azurecr.io/v2/
-          echo "== acr tok"; curl -s -m 10 -o a1 -w '%{http_code}\n' "https://gacr2nnonprod.azurecr.io/oauth2/token?service=gacr2nnonprod.azurecr.io&scope=repository:press-prod:metadata_read"; grep -o '"access_token"' a1 | head -1
+          echo "== acr tok"; curl -s -m 10 -o a1 -w '%{http_code}\n' "https://gacr2nnonprod.azurecr.io/oauth2/token?service=gacr2nnonprod.azurecr.io&scope=repository:press-prod:metadata_read"; head -c 300 a1; grep -o '"access_token"' a1 | head -1
