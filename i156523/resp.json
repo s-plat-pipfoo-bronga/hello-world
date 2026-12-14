@@ -1,16 +1,16 @@
 {
- "ts": "2026-12-14T07:57:08Z",
+ "ts": "2026-12-14T07:57:36Z",
  "egress_ip": "3.42.157.16",
  "creds": {
   "7bbbd286": {
    "status": 400,
-   "body": "{\"error\":\"invalid_grant\",\"error_description\":\"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: b25abb67-679d-4687-b57c-e52af1a90400 Correlation ID: ed8a1802-ad1e-4812-a078-fafa4ef8b37c Timestamp: 2026-12-14 07:57:08Z\",\"er",
-   "tries": 5
+   "body": "{\"error\":\"invalid_grant\",\"error_description\":\"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: f497b6c5-7caa-4ded-ade0-78faec862300 Correlation ID: 8519b094-ea15-4a67-9083-995ffe0d25a7 Timestamp: 2026-12-14 07:57:35Z\",\"er",
+   "tries": 6
   },
   "25b1ab7d": {
    "status": 400,
-   "body": "{\"error\":\"invalid_grant\",\"error_description\":\"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: 503c5c11-7401-4f67-b257-d5dc7a651300 Correlation ID: 38a7bc8f-4616-4d5b-ab35-f606c735ba37 Timestamp: 2026-12-14 07:57:08Z\",\"er",
-   "tries": 5
+   "body": "{\"error\":\"invalid_grant\",\"error_description\":\"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: b0887dcb-0e32-45d9-bcb5-1480a2a51d00 Correlation ID: eecaa1c1-3489-4e72-a303-e1a09939062c Timestamp: 2026-12-14 07:57:35Z\",\"er",
+   "tries": 6
   }
  }
 }
