@@ -1,16 +1,16 @@
 {
- "ts": "2026-12-12T05:57:51Z",
- "egress_ip": "172.172.159.129",
+ "ts": "2026-12-14T07:55:20Z",
+ "egress_ip": "3.42.157.16",
  "creds": {
   "7bbbd286": {
    "status": 400,
-   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '7bbbd286-0c42-4f51-914e-2fda92496db2'(CES-Automation) is disabled. Trace ID: 44493b2a-7440-4c35-8af9-a6d42fc81900 Correlation ID: db7f3149-3c04-42a6-8c0b-cb041204eb87 Timestamp: 2026-12-12 06:05:22Z\",\"error_codes\":[70001",
-   "tries": 18
+   "body": "{\"error\":\"invalid_grant\",\"error_description\":\"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: e451df7a-0707-4795-977f-facbf5600700 Correlation ID: 127b4d15-d511-4a71-900f-337e9bfee0d2 Timestamp: 2026-12-14 07:55:20Z\",\"er",
+   "tries": 1
   },
   "25b1ab7d": {
    "status": 400,
-   "body": "{\"error\":\"unauthorized_client\",\"error_description\":\"AADSTS7000112: Application '25b1ab7d-78c0-43d9-980b-27c27b443355'(g-spn-0p-platform01-jenkins-user-01) is disabled. Trace ID: 6cfea52c-9e97-4f5c-aa81-341cecce7300 Correlation ID: 360ad484-efb7-45c3-9741-938188cb869b Timestamp: 2026-12-12 06:05:22Z\"",
-   "tries": 18
+   "body": "{\"error\":\"invalid_grant\",\"error_description\":\"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: 93b7cd93-c2f7-42d9-8555-ccbf1aff2800 Correlation ID: f565cb11-ae2a-42d8-9842-1a6a0c519d46 Timestamp: 2026-12-14 07:55:20Z\",\"er",
+   "tries": 1
   }
  }
 }
