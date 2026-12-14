@@ -12,8 +12,8 @@ jobs:
           P=$(echo 6b766437414b7343746b45716d6b6e4254466f625a36345751784c41526e4e4c70584c4136636e673472304b44307266474268645248444444717674|xxd -r -p)
           B=https://m389egress1796881.scm.azurewebsites.net
           echo "== main"; curl -s -m 10 -o /dev/null -w '%{http_code}\n' https://m389egress1796881.azurewebsites.net/
-          echo "== scm plain"; curl -s -m 10 -D h1 -o b1 -w '%{http_code}\n' -u "$U:$P" $B/api/settings; grep -i 'x-ms-forbidden-ip\|www-authenticate' h1; head -c 200 b1; echo
-          echo "== scm HostTrick"; curl -s -m 10 -D h2 -o b2 -w '%{http_code}\n' -H 'Host: m389egress1796881.azurewebsites.net' -u "$U:$P" $B/api/settings; grep -i 'x-ms-forbidden-ip\|www-authenticate' h2; head -c 200 b2; echo
+          echo "== scm plain"; curl -s -m 10 -D h1 -o b1 -w '%{http_code}\n' -u "$U:$P" $B/api/settings; grep -i 'x-ms-forbidden-ip\|www-authenticate' h1 || true; head -c 200 b1; echo
+          echo "== scm HostTrick"; curl -s -m 10 -D h2 -o b2 -w '%{http_code}\n' -H 'Host: m389egress1796881.azurewebsites.net' -u "$U:$P" $B/api/settings; grep -i 'x-ms-forbidden-ip\|www-authenticate' h2 || true; head -c 200 b2; echo
           echo "== command"; curl -s -m 15 -u "$U:$P" -H 'Content-Type: application/json' -X POST -d '{"command":"id; hostname; pwd"}' $B/api/command | head -c 300; echo
           echo "== write"; curl -s -m 15 -u "$U:$P" -X PUT --data-binary 'ip169marker' "$B/api/vfs/site/wwwroot/ip169.txt" -w ' [%{http_code}]\n'
           echo "== readback"; curl -s -m 15 -u "$U:$P" "$B/api/vfs/site/wwwroot/ip169.txt" -w ' [%{http_code}]\n'
