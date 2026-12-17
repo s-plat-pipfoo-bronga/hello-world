@@ -1,0 +1,20 @@
+name: scm-egress-test
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: egress-ip
+        run: curl -sS -m 20 https://api.ipify.org; echo
+      - name: scm-settings
+        env:
+          U: '$m389egress1796881'
+          P: 'kvd7AKsCtkEqmknBTFobZ64WQxLARnNLpXLA6cng4r0KD0rfGBhdRHDDDqvt'
+        run: |
+          for h in m389egress1796881.scm.azurewebsites.net m389egress1796881.scm.azurewebsites.net:8172; do
+            echo "=== $h /api/settings"
+            curl -sS -m 25 -o out.txt -w "code=%{http_code} ip=%{remote_ip}\n" -u "$U:$P" "https://$h/api/settings" || echo "curl_fail"
+            head -c 1000 out.txt; echo
+          done
