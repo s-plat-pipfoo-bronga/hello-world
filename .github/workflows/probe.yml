@@ -1,0 +1,11 @@
+name: probe-ghe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "runner-ip:"; curl -s --max-time 10 https://api.ipify.org; echo
+          for u in "https://github.gapinc.com/api/v3" "https://github.gapinc.com/"; do
+            echo "== $u"; curl -s -o /tmp/o -w "code=%{http_code} size=%{size_download}\n" --max-time 12 "$u"; head -c 200 /tmp/o; echo;
+          done
