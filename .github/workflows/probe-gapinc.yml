@@ -1,0 +1,14 @@
+name: probe-gapinc
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "EGRESS: $(curl -s -m 10 https://api.ipify.org)"
+          for h in centraloffice.gapinc.com virtualcard.gapinc.com visibility.gapinc.com; do
+            for p in / /health /healthz /actuator/health /actuator /api-docs /admin /metrics /login /api/health /api/v1/health /api/status /v1/health; do
+              out=$(curl -sk -m 12 -o /tmp/b -w '%{http_code} %{size_download}' "https://$h$p" 2>/dev/null)
+              echo "$h$p => $out | $(head -c 120 /tmp/b | tr '\n' ' ' | tr -d '\0')"
+            done
+          done
