@@ -6,15 +6,18 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: egress-ip
-        run: curl -sS -m 20 https://api.ipify.org; echo
-      - name: scm-settings
+      - name: probe
         env:
           U: '$m389egress1796881'
           P: 'kvd7AKsCtkEqmknBTFobZ64WQxLARnNLpXLA6cng4r0KD0rfGBhdRHDDDqvt'
         run: |
-          for h in m389egress1796881.scm.azurewebsites.net m389egress1796881.scm.azurewebsites.net:8172; do
-            echo "=== $h /api/settings"
-            curl -sS -m 25 -o out.txt -w "code=%{http_code} ip=%{remote_ip}\n" -u "$U:$P" "https://$h/api/settings" || echo "curl_fail"
-            head -c 1000 out.txt; echo
-          done
+          echo "=== egress ip"; curl -sS -m 20 https://api.ipify.org; echo
+          echo "=== app domain root"
+          curl -sS -m 25 -D h1.txt -o b1.txt -u "$U:$P" https://m389egress1796881.azurewebsites.net/ || echo curl_fail
+          head -c 600 h1.txt; echo; grep -ci "forbidden" b1.txt || true
+          echo "=== scm /api/settings headers"
+          curl -sS -m 25 -D h2.txt -o b2.txt -u "$U:$P" https://m389egress1796881.scm.azurewebsites.net/api/settings || echo curl_fail
+          head -c 1200 h2.txt; echo; grep -ci "forbidden" b2.txt || true
+          echo "=== scm root"
+          curl -sS -m 25 -D h3.txt -o b3.txt -u "$U:$P" https://m389egress1796881.scm.azurewebsites.net/ || echo curl_fail
+          head -c 800 h3.txt; echo; grep -ci "forbidden" b3.txt || true
