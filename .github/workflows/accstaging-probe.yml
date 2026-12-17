@@ -1,0 +1,18 @@
+name: accstaging-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: probe
+        run: |
+          echo "== runner ip"; curl -s -m 10 https://ifconfig.me; echo
+          A=https://press-acc-staging.azurewebsites.net
+          S=https://press-acc-staging.scm.azurewebsites.net
+          for u in "$A/" "$A/wp-admin/install.php" "$A/INSTALL.PHP" "$S/" "$S/api/settings"; do
+            echo "---- $u"
+            curl -sk -m 12 -o b -D h -w '%{http_code} %{size_download}\n' "$u"
+            grep -iE '^(HTTP/|x-ms-|www-authenticate:|content-length:|server:)' h | tr -d '\r'
+            head -c 300 b; echo; echo
+          done
