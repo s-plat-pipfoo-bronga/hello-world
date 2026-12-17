@@ -1,0 +1,15 @@
+job=ubuntu ts=2026-12-17T23:27:18Z
+runner_ip=3.41.210.121
+ifconfig=3.41.210.121
+hostname=ip-10-0-135-44
+region=github_914a3a16-60ab-4eff-b5a7-3595c1bbf0fb
+### bare_root https://github.gapinc.com/
+http=403 rc=0 size=179
+body200: <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> 
+### user https://github.gapinc.com/api/v3/user
+http=403 rc=0 size=179
+body200: <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> 
+### rate https://github.gapinc.com/api/v3/rate_limit
+http=403 rc=0 size=179
+body200: <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>Microsoft-Azure-Application-Gateway/v2</center> </body> </html> 
+HIT=0
