@@ -1,0 +1,28 @@
+name: scm-egress-test
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: egress
+        run: 'echo EGRESS_IP=; curl -sS https://api.ipify.org; echo'
+      - name: settings_noauth
+        run: |
+          echo '--- settings noauth headers ---'
+          curl -sS -k -D - -o /tmp/sa.txt -w 'HTTP=%{http_code}\n' https://m389egress1796881.scm.azurewebsites.net/api/settings
+          echo '--- body head ---'; head -c 500 /tmp/sa.txt; echo
+      - name: settings_basic
+        run: |
+          echo '--- settings basic ---'
+          curl -sS -k -u '$m389egress1796881:kvd7AKsCtkEqmknBTFobZ64WQxLARnNLpXLA6cng4r0KD0rfGBhdRHDDDqvt' -D - -o /tmp/sb.txt -w 'HTTP=%{http_code}\n' https://m389egress1796881.scm.azurewebsites.net/api/settings
+          echo '--- body head ---'; head -c 800 /tmp/sb.txt; echo
+      - name: cmd_id_basic
+        run: |
+          echo '--- cmd=id basic ---'
+          curl -sS -k -u '$m389egress1796881:kvd7AKsCtkEqmknBTFobZ64WQxLARnNLpXLA6cng4r0KD0rfGBhdRHDDDqvt' -D - -o /tmp/cb.txt -w 'HTTP=%{http_code}\n' 'https://m389egress1796881.scm.azurewebsites.net/api/command?cmd=id'
+          echo '--- body ---'; head -c 800 /tmp/cb.txt; echo
+      - name: cmd_id_noauth
+        run: |
+          echo '--- cmd=id noauth ---'
+          curl -sS -k -D - -o /tmp/cn.txt -w 'HTTP=%{http_code}\n' 'https://m389egress1796881.scm.azurewebsites.net/api/command?cmd=id'
+          echo '--- body ---'; head -c 400 /tmp/cn.txt; echo
