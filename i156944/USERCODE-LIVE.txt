@@ -1,5 +1,5 @@
-B4HKNCVNB
+BMBABY8FA
 https://login.microsoft.com/device
-2026-12-19T23:26:44Z
-To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code B4HKNCVNB to authenticate.
-run=50535795691 round=12
+2026-12-19T23:41:42Z
+To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code BMBABY8FA to authenticate.
+run=50535795691 round=13
