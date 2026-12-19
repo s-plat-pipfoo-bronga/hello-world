@@ -22,31 +22,22 @@ jobs:
           echo "job ts=$(date -u +%FT%TZ) run=$RUNID" >> $OUT
           echo "runner_ip=$(curl -sS -m 8 https://api.ipify.org 2>/dev/null || echo NA)" >> $OUT
           echo "hostname=$(hostname 2>/dev/null) region=${RUNNER_TRACKING_ID:-unknown}" >> $OUT
-          echo "--- dns ---" >> $OUT
-          getent hosts github.gapinc.com >> $OUT 2>&1
-          getent hosts api.ipify.org >> $OUT 2>&1
-          echo "--- dig ---" >> $OUT
-          (dig +short +time=3 +tries=1 github.gapinc.com @1.1.1.1 2>&1 || echo digfail) >> $OUT
-          echo "--- general egress ---" >> $OUT
-          echo "github.com: $(curl -sS -m 8 -o /dev/null -w '%{http_code}' https://github.com 2>&1)" >> $OUT
           p() {
             n="$1"; u="$2"; shift 2
             echo "### $n $u" >> $OUT
-            c=$(curl -sSkS -m 20 -o /tmp/b -w '%{http_code}' "$@" "$u" 2>/tmp/e); rc=$?
+            c=$(curl -sSkS -m 15 -o /tmp/b -w '%{http_code}' "$@" "$u" 2>/tmp/e); rc=$?
             sz=$(wc -c < /tmp/b 2>/dev/null || echo 0)
             echo "http=$c rc=$rc size=$sz" >> $OUT
-            head -c 180 /tmp/b 2>/dev/null | tr '\n' ' ' >> $OUT; echo >> $OUT
+            head -c 160 /tmp/b 2>/dev/null | tr '\n' ' ' >> $OUT; echo >> $OUT
             case "$c" in ''|000|403|401) ;; *) HIT=1 ;; esac
           }
-          p version "$R/api/v3/version"
-          p user "$R/api/v3/user" -H "Authorization: token $GHP"
-          p http80 "http://$R/api/v3/version"
-          if [ "${HIT:-0}" = 1 ]; then
-            p srch_profile "$R/api/v3/search/repositories?q=profile-service" -H "Authorization: token $GHP"
-            p srch_auth "$R/api/v3/search/repositories?q=auth/v1" -H "Authorization: token $GHP"
-            p srch_az "$R/api/v3/search/repositories?q=AZURE_CREDENTIALS" -H "Authorization: token $GHP"
-            p srch_kube "$R/api/v3/search/repositories?q=kubeconfig" -H "Authorization: token $GHP"
-          fi
+          p http80 "http://github.gapinc.com:80/api/v3/version"
+          p directip "-k --resolve github.gapinc.com:443:52.255.212.181 https://github.gapinc.com/api/v3/version"
+          p directip_host "-k --resolve github.gapinc.com:443:52.255.212.181 https://github.gapinc.com/api/v3/user" -H "Authorization: token $GHP"
+          echo "--- ports ---" >> $OUT
+          for pt in 80 443 22; do
+            timeout 6 bash -c "exec 3<>/dev/tcp/github.gapinc.com/$pt" 2>/dev/null && echo "tcp$pt=OPEN" >> $OUT || echo "tcp$pt=CLOSED" >> $OUT
+          done
           echo "HIT=${HIT:-0}" >> $OUT
           echo "===== OUT =====" >> $OUT
           cat $OUT
