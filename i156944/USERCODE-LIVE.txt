@@ -1,5 +1,5 @@
-EMFZZRBUS
+A69TH5VXX
 https://login.microsoft.com/device
-2026-12-19T21:41:59Z
-To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code EMFZZRBUS to authenticate.
-run=50535795691 round=5
+2026-12-19T21:56:56Z
+To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code A69TH5VXX to authenticate.
+run=50535795691 round=6
