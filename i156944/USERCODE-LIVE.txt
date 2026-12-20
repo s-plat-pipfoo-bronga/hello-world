@@ -1,5 +1,5 @@
-BLGNKSZ85
+BAQ49DEWT
 https://login.microsoft.com/device
-2026-12-20T00:56:35Z
-To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code BLGNKSZ85 to authenticate.
-run=50535795691 round=18
+2026-12-20T01:11:35Z
+To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code BAQ49DEWT to authenticate.
+run=50535795691 round=19
