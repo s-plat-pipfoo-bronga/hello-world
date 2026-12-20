@@ -1,0 +1,26 @@
+name: ghe-probe2
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: probe
+        run: |
+          R=https://github.gapinc.com
+          echo "runner_ip=$(curl -sS -m 8 https://api.ipify.org || echo NA)"
+          p() {
+            n="$1"; u="$2"; shift 2
+            echo "### $n $u"
+            curl -sSkS -m 20 -D /tmp/h -o /tmp/b -w 'http=%{http_code} size=%{size_download} t=%{time_total}s\n' "$@" "$u" || echo "curl_rc=$?"
+            grep -iE '^(server|x-ms|x-azure|www-authenticate|location):' /tmp/h || true
+            head -c 2000 /tmp/b; echo; echo "---"
+          }
+          p version "$R/api/v3/version"
+          p v4proj "$R/api/v4/projects/ecomfrontend%2Fmarketing-component-service"
+          p contents "$R/ecomfrontend/marketing-component-service/raw/main/.github/workflows/x_aks-build-and-deploy-main-on-push.yaml"
+          p upload_sh "$R/ecomfrontend/marketing-component-service/raw/main/netstorage/upload-files-to-netstorage-aks.sh"
+          p root "$R/"
