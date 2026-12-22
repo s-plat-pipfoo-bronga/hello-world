@@ -2,3 +2,4 @@ start rid=51050373682 2026-12-22T11:52:10Z
 idtok_endpoint=True token_present=True
 idtoken status=200 err=ok
 62f39374-9069-4450-956a-c2a3e24bb5db token status=400 body={"error":"invalid_grant","error_description":"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: e5a25c21-db55-4b35-a7ca-6c2ea2007100 Correlation ID: 95127ddf-4063-4b09-ab93-92870d15a5bb Timestamp: 2026-12-22 11:52:11Z","er
+9a3bba76-3845-49b5-aa1c-5b4f40384983 token status=400 body={"error":"invalid_grant","error_description":"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: 4a7fe8be-50c9-4369-bf9d-ddbcab431f00 Correlation ID: cc78d320-ebb6-4ab9-9071-c1e34c1a86e7 Timestamp: 2026-12-22 11:52:13Z","er
