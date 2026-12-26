@@ -2,3 +2,4 @@ start rid=51952455373 2026-12-26T13:11:01Z
 idtok_endpoint=True token_present=True
 idtoken status=200 err=ok
 62f39374-9069-4450-956a-c2a3e24bb5db token status=400 body={"error":"unauthorized_client","error_description":"AADSTS7000112: Application '62f39374-9069-4450-956a-c2a3e24bb5db'(g-spn-0p-platform01-github-01) is disabled. Trace ID: 72c2a449-d145-46d7-86f9-236ad5f7ce00 Correlation ID: 6afbf977-d287-4f22-b6b3-d462ee1bb22b Timestamp: 2026-12-26 13:11:02Z","erro
+9a3bba76-3845-49b5-aa1c-5b4f40384983 token status=400 body={"error":"invalid_grant","error_description":"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: afceadd1-b68e-4c89-9241-4457661ba300 Correlation ID: b7ec9a87-496d-472d-b162-57a223229bbd Timestamp: 2026-12-26 13:11:04Z","er
