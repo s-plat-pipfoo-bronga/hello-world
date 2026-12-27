@@ -1,6 +1,4 @@
-start rid=52187208429 2026-12-27T23:19:58Z
+start rid=52188105274 2026-12-27T23:27:52Z
 idtok_endpoint=True token_present=True
 idtoken status=200 err=ok
-62f39374-9069-4450-956a-c2a3e24bb5db token status=400 body={"error":"invalid_grant","error_description":"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: 2d3c4e8a-534e-4de4-99e4-23bd1177ec00 Correlation ID: 4d194e1e-2251-4d81-8728-11ddf0f80868 Timestamp: 2026-12-27 23:19:58Z","er
-9a3bba76-3845-49b5-aa1c-5b4f40384983 token status=400 body={"error":"invalid_grant","error_description":"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: eb302883-b0d6-4fc8-8000-7ca2c516cf00 Correlation ID: 567f1c00-b022-454f-bfe5-1108e3eaf28c Timestamp: 2026-12-27 23:20:00Z","er
-25b1ab7d-78c0-43d9-980b-27c27b443355 token status=400 body={"error":"invalid_grant","error_description":"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: fea139e7-accd-4d55-a1d9-d8d3bda4d600 Correlation ID: 17265f61-044a-4871-a907-9542454ca86b Timestamp: 2026-12-27 23:20:01Z","er
+62f39374-9069-4450-956a-c2a3e24bb5db token status=400 body={"error":"invalid_grant","error_description":"AADSTS53003: Access has been blocked by Conditional Access policies. The access policy does not allow token issuance. Trace ID: bc6df0c2-1d5f-41b0-874f-58036912e900 Correlation ID: dcf97d64-f9ff-4a49-8ee4-6c2dbc15fddb Timestamp: 2026-12-27 23:27:53Z","er
